@@ -52,4 +52,5 @@ JAR i resource pack ZIP nastaju u `build/libs/`. `./gradlew dist` ih nakon testo
 - [docs/gameplay.md](docs/gameplay.md): pravila igre i trajne odluke
 - [docs/admin-guide.md](docs/admin-guide.md): naredbe, konfiguracija, backup, SQLite
 - [docs/resource-pack.md](docs/resource-pack.md): postavljanje ili spajanje paketa
+- [tools/archipelago/README.md](tools/archipelago/README.md): generator mape Olujni arhipelag
 - [CLAUDE.md](CLAUDE.md): upute za nastavak rada
