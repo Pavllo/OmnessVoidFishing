@@ -11,7 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
 /** theme.yml: the prefix and the named styles that language files refer to. */
 public final class Theme {
     public static final List<String> STYLES =
-            List.of("text", "num", "gain", "loss", "sep", "crowns", "shards", "enchant", "item", "muted", "ok", "err");
+            List.of("text", "num", "gain", "loss", "sep", "crowns", "shards", "enchant", "item", "muted", "ok", "err", "title");
 
     public final Component prefix;
     private final Map<String, Style> styles = new LinkedHashMap<>();
@@ -20,7 +20,7 @@ public final class Theme {
         LegacyComponentSerializer legacy = LegacyComponentSerializer.legacyAmpersand();
         prefix = legacy.deserialize(config.getString("prefix", "&2&lFISHING &8» &r"));
         for (String name : STYLES) {
-            String code = config.getString("styles." + name, "&f");
+            String code = config.getString("styles." + name, name.equals("title") ? "&8" : "&f");
             Component probe = legacy.deserialize(code + "x").compact();
             if (!"x".equals(((net.kyori.adventure.text.TextComponent) probe).content())) {
                 throw new IllegalArgumentException("theme.yml: styles." + name + " is not a list of & codes: " + code);

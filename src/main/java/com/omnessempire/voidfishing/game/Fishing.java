@@ -81,6 +81,9 @@ public final class Fishing implements Listener {
 
     private static final long RECAST_DELAY_MS = 350;
     private static final int BAR_LENGTH = 15;
+    /** Text sizes of the marker above the hook. The bite sign must be readable from the dock, 10 or more blocks away. */
+    private static final float WAIT_SCALE = 2f;
+    private static final float BITE_SCALE = 5f;
 
     private final VoidFishingPlugin plugin;
     private final Map<UUID, Session> sessions = new HashMap<>();
@@ -252,7 +255,7 @@ public final class Fishing implements Listener {
         }
         at.setYaw(0);
         at.setPitch(0);
-        s.anchor = marker(at, plugin.messages().voice(s.player).styled("gain", "◆"), 1.2f, null);
+        s.anchor = marker(at, plugin.messages().voice(s.player).styled("gain", "◆"), WAIT_SCALE, null);
         s.hook.setHookedEntity(s.anchor);
         s.phase = Phase.WAITING;
         s.biteAt = plugin.now() + delayMs;
@@ -277,7 +280,7 @@ public final class Fishing implements Listener {
             d.setSeeThrough(true);
             d.setShadowed(true);
             d.text(text);
-            d.setTransformation(new Transformation(new Vector3f(0, 0.1f, 0), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f()));
+            d.setTransformation(scaled(scale));
             if (onlyFor != null) {
                 d.setVisibleByDefault(false);
                 onlyFor.showEntity(plugin, d);
@@ -285,11 +288,16 @@ public final class Fishing implements Listener {
         });
     }
 
+    private static Transformation scaled(float scale) {
+        return new Transformation(new Vector3f(0, 0.1f, 0), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f());
+    }
+
     private void bite(Session s) {
         s.phase = Phase.BITE;
         s.biteAt = plugin.now();
         Voice voice = plugin.messages().voice(s.player);
         s.anchor.text(voice.styled("num", "❗"));
+        s.anchor.setTransformation(scaled(BITE_SCALE));
         Location at = s.anchor.getLocation();
         if (s.treasure) {
             plugin.effects().rare(at);
@@ -358,6 +366,7 @@ public final class Fishing implements Listener {
         s.phase = Phase.WAITING;
         s.biteAt = plugin.now() + 1200;
         s.anchor.text(plugin.messages().voice(player).styled("gain", "◆"));
+        s.anchor.setTransformation(scaled(WAIT_SCALE));
         plugin.rods().pose(player, Rods.Pose.SLACK);
         plugin.messages().bar(player, "bar.deeper-ok", Map.of());
         plugin.effects().sound(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1.6f);

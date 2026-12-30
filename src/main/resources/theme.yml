@@ -14,3 +14,4 @@ styles:
   muted: '&7'       # details, units, instructions
   ok: '&a'          # success
   err: '&c'         # failure
+  title: '&8'       # window titles; the window is light grey, so keep this dark
