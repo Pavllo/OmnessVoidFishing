@@ -1,0 +1,39 @@
+name: Release
+
+# When a version without a release reaches the main branch, its JAR and resource pack from dist/
+# are published on the Releases page with the text from docs/release-notes.md.
+on:
+  push:
+    branches: [claude/void-fishing-plugin, main]
+    paths: ['dist/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Publish the version from build.gradle.kts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' build.gradle.kts)
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already published."
+            exit 0
+          fi
+          jar="dist/OmnessVoidFishing-$version.jar"
+          pack="dist/OmnessVoidFishing-ResourcePack-$version.zip"
+          sha1=$(sha1sum "$pack" | cut -d ' ' -f 1)
+          sed "s/{version}/$version/g; s/{sha1}/$sha1/g" docs/release-notes.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" "$jar" "$pack" --target "$GITHUB_SHA" \
+            --title "OmnessVoidFishing $version" --notes-file "$RUNNER_TEMP/notes.md"

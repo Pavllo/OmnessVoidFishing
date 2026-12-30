@@ -47,6 +47,8 @@ Uz instaliran JDK 25:
 
 JAR i resource pack ZIP nastaju u `build/libs/`. `./gradlew dist` ih nakon testova kopira u `dist/`. Simulacija ekonomije zapisuje se u [docs/economy-simulation.md](docs/economy-simulation.md).
 
+Novo izdanje: povećaj `version` u `build.gradle.kts`, prepravi [docs/release-notes.md](docs/release-notes.md) i pokreni `./gradlew dist`. Kad to stigne na glavnu granu, GitHub sam objavi JAR i resource pack pod [Releases](https://github.com/Pavllo/OmnessVoidFishing/releases).
+
 ## Dokumentacija
 
 - [docs/gameplay.md](docs/gameplay.md): pravila igre i trajne odluke
