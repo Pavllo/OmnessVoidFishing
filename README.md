@@ -13,8 +13,8 @@ Trenutačno stanje i što je provjereno: [STATUS.md](STATUS.md).
 
 ## Instalacija
 
-1. Izgradi projekt ili uzmi gotov JAR iz mape `dist/` kad je objavljen.
-2. Stavi `OmnessVoidFishing-1.0.0.jar` u `plugins/` i pokreni server.
+1. Preuzmi [dist/OmnessVoidFishing-1.0.0.jar](dist/OmnessVoidFishing-1.0.0.jar) ili sam izgradi projekt.
+2. Stavi JAR u `plugins/` i pokreni server.
 3. Postavi mol prema uputama ispod.
 
 Resource pack nije potreban. U zadanom načinu igra se vanilla teksturama, uz uključene čestice.
@@ -45,7 +45,7 @@ Uz instaliran JDK 25:
 ./gradlew clean build simulateEconomy
 ```
 
-JAR i resource pack ZIP nastaju u `build/libs/`. Simulacija ekonomije zapisuje se u [docs/economy-simulation.md](docs/economy-simulation.md).
+JAR i resource pack ZIP nastaju u `build/libs/`. `./gradlew dist` ih nakon testova kopira u `dist/`. Simulacija ekonomije zapisuje se u [docs/economy-simulation.md](docs/economy-simulation.md).
 
 ## Dokumentacija
 

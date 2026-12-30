@@ -35,11 +35,12 @@ tasks.processResources {
 
 tasks.test {
     useJUnitPlatform()
+    maxParallelForks = 3
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     testLogging { events("failed", "skipped"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 
-val resourcePack by tasks.registering(Zip::class) {
+val resourcePack = tasks.register<Zip>("resourcePack") {
     group = "build"
     description = "Builds the optional resource pack ZIP."
     archiveFileName = "OmnessVoidFishing-ResourcePack-${project.version}.zip"
@@ -51,6 +52,15 @@ val resourcePack by tasks.registering(Zip::class) {
 }
 tasks.assemble { dependsOn(resourcePack) }
 tasks.test { dependsOn(resourcePack); systemProperty("pack.zip", resourcePack.get().archiveFile.get().asFile.path) }
+
+// Copies the two files a server owner needs to dist/, which is committed.
+tasks.register<Copy>("dist") {
+    group = "build"
+    description = "Copies the tested JAR and resource pack ZIP to dist/."
+    dependsOn(tasks.test)
+    from(tasks.jar, resourcePack)
+    into("dist")
+}
 
 tasks.register<JavaExec>("simulateEconomy") {
     group = "verification"

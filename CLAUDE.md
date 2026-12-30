@@ -17,6 +17,7 @@ Ne spremaj tokene, ključeve, osobne putanje ni razgovore.
 ## Naredbe
 
 - Build, testovi i simulacija: `./gradlew clean build simulateEconomy` (treba JDK 25)
+- Osvježi isporuku nakon testova: `./gradlew dist`
 - Resource pack izvori: `python3 tools/make_pack_assets.py`
 
 ## Gdje je što
