@@ -258,6 +258,14 @@ class TextTest {
     }
 
     @Test
+    void onlyTheTemplateIsCheckedForPlaceholders() {
+        hr.text("admin.reload-failed", Map.of("reason", "expected ',' but got <eof>"));
+        assertEquals(List.of(), warnings);
+        hr.text("admin.reload-failed");
+        assertEquals(List.of("Unfilled placeholder in hr admin.reload-failed: <reason>"), warnings);
+    }
+
+    @Test
     void prefixComesFromTheThemeForBothLanguagesAndNeverRepeatsOrLeaksBold() {
         var yaml = TestFiles.yaml("theme.yml");
         yaml.set("prefix", "&4&lTEST &8> &r");

@@ -1,6 +1,6 @@
 # OmnessVoidFishing
 
-Void pecanje za Skyblock server OmnessEmpire: 12 enchanta, 8 GUI izazova, ekonomija, otočno vitlo, hrvatski i engleski te opcionalni resource pack.
+Void pecanje za Skyblock server OmnessEmpire: 12 enchanta, 8 GUI izazova, ekonomija, otočno vitlo, hologram iznad mola, hrvatski i engleski te opcionalni resource pack.
 
 | | |
 |---|---|

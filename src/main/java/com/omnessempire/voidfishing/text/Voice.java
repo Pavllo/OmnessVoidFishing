@@ -31,7 +31,7 @@ import org.bukkit.configuration.ConfigurationSection;
  */
 public final class Voice {
     private static final MiniMessage MINI = MiniMessage.builder().tags(TagResolver.empty()).build();
-    private static final Pattern LEFTOVER = Pattern.compile("</?[a-z][a-z0-9_-]*>");
+    private static final Pattern TAG = Pattern.compile("</?([a-z][a-z0-9_-]*)>");
 
     public final String code;
     private final Map<String, List<String>> lines = new LinkedHashMap<>();
@@ -92,11 +92,10 @@ public final class Voice {
     private Component render(String key, String template, Map<String, ?> args) {
         TagResolver.Builder resolver = TagResolver.builder().resolver(styles);
         args.forEach((name, value) -> resolver.resolver(Placeholder.component(name, value(value))));
-        Component body = Component.text().style(theme.style("text")).append(MINI.deserialize(template, resolver.build())).build();
-        if (template.indexOf('<') >= 0 && LEFTOVER.matcher(PlainTextComponentSerializer.plainText().serialize(body)).find()) {
-            log.warning("Unfilled placeholder in " + code + " " + key + ": " + PlainTextComponentSerializer.plainText().serialize(body));
-        }
-        return body;
+        // Only the template is checked: a value, such as the reason of an error, may contain anything.
+        TAG.matcher(template).results().filter(tag -> !args.containsKey(tag.group(1)) && !Theme.STYLES.contains(tag.group(1)))
+                .forEach(tag -> log.warning("Unfilled placeholder in " + code + " " + key + ": " + tag.group()));
+        return Component.text().style(theme.style("text")).append(MINI.deserialize(template, resolver.build())).build();
     }
 
     private Component value(Object value) {

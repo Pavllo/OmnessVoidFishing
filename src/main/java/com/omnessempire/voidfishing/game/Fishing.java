@@ -313,7 +313,7 @@ public final class Fishing implements Listener {
         showBite(s, 0);
     }
 
-    /** The timing strip: full segments are the precise zone, and the mark moves through it. */
+    /** The timing strip: full segments are the precise zone. There the mark is a white segment, as a narrower sign would shift the centred strip. */
     private void showBite(Session s, long since) {
         PlayerData data = plugin.players().get(s.player);
         if (data == null) return;
@@ -324,7 +324,7 @@ public final class Fishing implements Listener {
         int cursor = Math.min(BAR_LENGTH - 1, (int) (since / segment));
         for (int i = 0; i < BAR_LENGTH; i++) {
             boolean zone = plugin.loot().isPrecise(data, (long) ((i + 0.5) * segment));
-            strip.append(voice.styled(i == cursor ? "text" : zone ? "ok" : "muted", i == cursor ? "◆" : zone ? "█" : "▬"));
+            strip.append(voice.styled(i == cursor ? "text" : zone ? "ok" : "muted", zone ? "█" : i == cursor ? "◆" : "▬"));
         }
         List<Component> parts = new ArrayList<>();
         parts.add(voice.text(plugin.loot().isPrecise(data, since) ? "bar.bite-now" : "bar.bite", Map.of("strip", strip.build())));

@@ -1,7 +1,9 @@
 #!/bin/bash
 # Plays the plugin on a throwaway Paper server with network bots. Needs JDK 25, run/paper.jar and an accepted EULA in run/eula.txt.
+# Both parts run at once. To repeat only one of them: tools/livetest/run.sh 2
 set -e
 cd "$(dirname "$0")/../.."
+PARTS="${*:-1 2}"
 JAVA="${JAVA_HOME:?set JAVA_HOME to a JDK 25}/bin"
 [ -f run/paper.jar ] && grep -q eula=true run/eula.txt || { echo "Put paper.jar and an accepted eula.txt into run/ first"; exit 1; }
 JAR=$(ls build/libs/OmnessVoidFishing-*.jar | grep -v ResourcePack)
@@ -31,8 +33,8 @@ network-compression-threshold=-1
 P
   (cd $S && timeout 280 "$JAVA/java" -Xmx2G -Dlivetest.part=$1 -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar ../../paper.jar nogui > server.log 2>&1 < /dev/null) || true
 }
-play 1 25599 & play 2 25600 & wait
-LOGS="run/livetest/part1/server.log run/livetest/part2/server.log"
+LOGS=""
+for part in $PARTS; do play "$part" $((25598 + part)) & LOGS="$LOGS run/livetest/part$part/server.log"; done; wait
 grep -ah LIVETEST $LOGS
 echo "--- warnings"; grep -ahE 'WARN|ERROR|Exception|^\s+at com.omness' $LOGS | grep -avE 'OFFLINE|authenticate|without internet|online-mode' || true
-[ "$(grep -ahc 'LIVETEST DONE.*failed=0' $LOGS | tr -d "\n")" = 11 ]
+[ "$(cat $LOGS | grep -ac 'LIVETEST DONE.*failed=0')" = "$(echo $PARTS | wc -w)" ]

@@ -60,6 +60,8 @@ final class Bot {
         connection = new Connection(PacketFlow.CLIENTBOUND);
         InetSocketAddress address = new InetSocketAddress("127.0.0.1", port);
         Connection.connect(address, EventLoopGroupHolder.remote(false), connection).syncUninterruptibly();
+        // Without its channel the connection only queues packets, and a bot has no client tick that would send them later.
+        while (!connection.isConnected()) Thread.sleep(1);
         connection.initiateServerboundPlayConnection(ServerConnectionDetails.plain(address), listener(ClientLoginPacketListener.class));
         connection.send(new ServerboundHelloPacket(name, UUID.nameUUIDFromBytes(name.getBytes())));
     }
