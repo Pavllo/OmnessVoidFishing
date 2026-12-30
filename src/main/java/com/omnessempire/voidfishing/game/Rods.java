@@ -146,15 +146,22 @@ public final class Rods implements Listener {
         }
     }
 
+    /** The bought enchants below a heading; no lines at all without one. */
+    public static List<Component> enchants(Voice voice, PlayerData data) {
+        List<Component> lines = new ArrayList<>();
+        for (EnchantId id : EnchantId.values()) {
+            if (data.level(id) == 0) continue;
+            if (lines.isEmpty()) lines.addAll(voice.lore("rod.enchants", Map.of()));
+            lines.addAll(voice.lore("rod.enchant", Map.of("name", voice.raw("enchants." + id.id + ".name"), "level", voice.styled("num", Voice.roman(data.level(id))))));
+        }
+        return lines;
+    }
+
     private void dress(Player player, PlayerData data, ItemStack item, Pose pose) {
         Voice voice = plugin.messages().voice(player);
         ItemMeta meta = item.getItemMeta();
         meta.displayName(voice.text("rod.name").decoration(TextDecoration.ITALIC, false));
-        List<Component> lore = new ArrayList<>(voice.lore("rod.lore", Map.of("player", player.getName())));
-        for (EnchantId id : EnchantId.values()) {
-            if (data.level(id) > 0) lore.add(voice.enchant(id, data.level(id)).decoration(TextDecoration.ITALIC, false));
-        }
-        meta.lore(lore);
+        meta.lore(Voice.blocks(voice.lore("rod.lore", Map.of("player", player.getName())), enchants(voice, data), voice.lore("rod.lost", Map.of())));
         model(player, meta, pose);
         item.setItemMeta(meta);
     }

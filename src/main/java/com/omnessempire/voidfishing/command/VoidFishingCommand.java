@@ -7,6 +7,7 @@ import com.omnessempire.voidfishing.core.Economy;
 import com.omnessempire.voidfishing.core.IslandData;
 import com.omnessempire.voidfishing.core.PlayerData;
 import com.omnessempire.voidfishing.core.Reward;
+import com.omnessempire.voidfishing.text.Voice;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -65,7 +67,7 @@ public final class VoidFishingCommand implements BasicCommand {
                 if (!sender.hasPermission(ADMIN)) say(sender, "msg.no-permission");
                 else admin(sender, args);
             }
-            default -> plugin.messages().voice(sender).lore("help.player", Map.of()).forEach(sender::sendMessage);
+            default -> say(sender, "help.player");
         }
     }
 
@@ -106,7 +108,7 @@ public final class VoidFishingCommand implements BasicCommand {
             case "give" -> give(sender, args);
             case "enchant" -> enchant(sender, args);
             case "catch" -> force(sender, args);
-            default -> plugin.messages().voice(sender).lore("help.admin", Map.of()).forEach(sender::sendMessage);
+            default -> say(sender, "help.admin");
         }
     }
 
@@ -163,8 +165,12 @@ public final class VoidFishingCommand implements BasicCommand {
             }
             case "list" -> {
                 List<IslandData> all = plugin.islands().all();
-                say(sender, "admin.island-count", Map.of("count", all.size()));
-                for (IslandData i : all) say(sender, "admin.island-line", Map.of("island", i.id, "owner", i.members.getOrDefault(i.owner, "?"), "count", i.members.size()));
+                Voice voice = plugin.messages().voice(sender);
+                List<Component> lines = new ArrayList<>(voice.lore("admin.island-count", Map.of("count", all.size())));
+                for (IslandData i : all) {
+                    lines.addAll(voice.lore("admin.island-line", Map.of("island", i.id, "owner", i.members.getOrDefault(i.owner, "?"), "count", i.members.size())));
+                }
+                plugin.messages().chat(sender, lines);
             }
             case "info" -> {
                 IslandData i = args.length < 4 ? null : find(sender, args[3]);
@@ -211,8 +217,7 @@ public final class VoidFishingCommand implements BasicCommand {
         island.region = IslandData.Box.of(at.getBlockX() - radius, at.getWorld().getMinHeight(), at.getBlockZ() - radius,
                 at.getBlockX() + radius, at.getWorld().getMaxHeight(), at.getBlockZ() + radius);
         plugin.islands().add(island);
-        say(player, "admin.island-created", Map.of("island", id, "region", box(island.region)));
-        say(player, "admin.next-dock", Map.of("usage", "/vf admin dock set " + id));
+        say(player, "admin.island-created", Map.of("island", id, "region", box(island.region), "usage", "/vf admin dock set " + id));
     }
 
     private void member(CommandSender sender, IslandData island, String action, String name) {
@@ -265,7 +270,6 @@ public final class VoidFishingCommand implements BasicCommand {
                 at.getBlockX() + radius, at.getBlockY() - 1, at.getBlockZ() + radius);
         plugin.islands().save(island);
         say(sender, "admin.dock-saved", Map.of("island", island.id, "dock", at.getBlockX() + " " + at.getBlockY() + " " + at.getBlockZ(), "area", box(island.fishingArea)));
-        say(sender, "admin.dock-hint");
     }
 
     private void area(CommandSender sender, String[] args) {
@@ -339,8 +343,7 @@ public final class VoidFishingCommand implements BasicCommand {
             }
             plugin.rememberStorageType("sqlite");
             var voice = plugin.messages().voice(sender);
-            say(sender, "admin.migrated", Map.of("players", m.players(), "islands", m.islands(), "crowns", voice.crowns(m.crowns()),
-                    "shards", voice.shards(m.shards()), "path", relative(m.backup())));
+            say(sender, "admin.migrated", Map.of("players", m.players(), "islands", m.islands(), "crowns", m.crowns(), "shards", m.shards(), "path", relative(m.backup())));
         }));
     }
 

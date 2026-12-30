@@ -3,6 +3,7 @@ package com.omnessempire.voidfishing.game;
 import com.omnessempire.voidfishing.VoidFishingPlugin;
 import com.omnessempire.voidfishing.core.PlayerData;
 import com.omnessempire.voidfishing.text.Voice;
+import java.util.List;
 import java.util.Map;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -28,11 +29,12 @@ public final class Messages {
     }
 
     public void chat(CommandSender to, String key, Map<String, ?> args) {
-        chat(to, voice(to).text(key, args));
+        chat(to, voice(to).lore(key, args));
     }
 
-    public void chat(CommandSender to, Component body) {
-        to.sendMessage(voice(to).prefixed(body));
+    /** One line is an ordinary message, several lines are a block with a title. */
+    public void chat(CommandSender to, List<Component> lines) {
+        if (!lines.isEmpty()) to.sendMessage(voice(to).message(lines));
     }
 
     public void bar(Player to, String key, Map<String, ?> args) {

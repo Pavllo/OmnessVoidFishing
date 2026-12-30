@@ -21,6 +21,11 @@ visuals:
   particle-distance: 24      # only players this close receive an effect
   particle-limit: 120        # particles per player per second
 
+# A sign above every dock. Each player sees their own balance and language. Its text: hologram in lang/.
+hologram:
+  enabled: true
+  height: 2.6           # blocks above the spot where /vf admin dock set was used
+
 # Needed only for custom textures or animations. See docs/resource-pack.md.
 resource-pack:
   url: ''               # direct https link to the ZIP

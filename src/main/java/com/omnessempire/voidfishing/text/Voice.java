@@ -1,10 +1,12 @@
 package com.omnessempire.voidfishing.text;
 
+import com.omnessempire.voidfishing.core.Balance;
 import com.omnessempire.voidfishing.core.EnchantId;
 import com.omnessempire.voidfishing.core.Reward;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -136,6 +138,25 @@ public final class Voice {
         return Component.text(text, theme.style(style));
     }
 
+    /** "15% → 20%", or only the value when it stays the same. */
+    public Component change(Object from, Object to) {
+        Component after = value(to);
+        String before = PlainTextComponentSerializer.plainText().serialize(value(from));
+        if (before.equals(PlainTextComponentSerializer.plainText().serialize(after))) return after;
+        return Component.text().append(styled("muted", before + " → "), after).build();
+    }
+
+    /** Joins blocks of lore with an empty line between them. Empty blocks leave no gap. */
+    @SafeVarargs
+    public static List<Component> blocks(List<Component>... blocks) {
+        List<Component> lore = new ArrayList<>();
+        for (List<Component> block : blocks) {
+            if (!lore.isEmpty() && !block.isEmpty()) lore.add(Component.empty());
+            lore.addAll(block);
+        }
+        return lore;
+    }
+
     public static String roman(int level) {
         String[] numerals = {"0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
         return level < numerals.length ? numerals[level] : Integer.toString(level);
@@ -168,10 +189,6 @@ public final class Voice {
         return Component.text().append(styled("gain", "+"), amount).build();
     }
 
-    public Component loss(Component amount) {
-        return Component.text().append(styled("loss", "-"), amount).build();
-    }
-
     // Names
 
     public Component item(String id) {
@@ -190,41 +207,76 @@ public final class Voice {
         return Component.text().append(enchant(id), Component.space(), styled("num", roman(level))).build();
     }
 
-    public Component separator() {
-        return styled("sep", " | ");
+    /** What an enchant does, one row per value, as "now → next" where the next level changes it. */
+    public List<Component> effect(Balance.Enchant enchant, int level, int next) {
+        Map<String, Object> args = new HashMap<>();
+        for (String key : enchant.keys()) args.put(key, change(amount(key, enchant.value(key, level)), amount(key, enchant.value(key, next))));
+        return lore("enchants." + enchant.id.id + ".effect", args);
     }
 
+    private static Object amount(String key, double value) {
+        return switch (key) {
+            case "bonus", "chance", "accuracy", "loss", "rare-chance", "industrial-chance", "edge-share" -> value;
+            case "multiplier", "growth", "radius" -> BigDecimal.valueOf(value);
+            default -> key.endsWith("-ms") ? BigDecimal.valueOf(value / 1000) : (Object) Math.round(value);
+        };
+    }
+
+    /** Parts of the action bar: "Precise! | +150 Crowns". */
     public Component join(List<Component> parts) {
-        return Component.join(JoinConfiguration.separator(separator()), parts);
+        return Component.join(JoinConfiguration.separator(styled("sep", " | ")), parts);
     }
 
-    /** "+3× Copper Gear | +150 Crowns | +2 Shards", from the booked amounts. */
+    private Component list(List<Component> parts) {
+        return Component.join(JoinConfiguration.separator(styled("muted", ", ")), parts);
+    }
+
+    /** "+3× Copper Gear, +150 Crowns, +2 Shards", from the booked amounts. */
     public Component gains(Reward reward) {
         List<Component> parts = new ArrayList<>();
         reward.items().forEach((id, n) -> parts.add(gain(items(id, n))));
         if (reward.crowns() > 0) parts.add(gain(crowns(reward.crowns())));
         if (reward.shards() > 0) parts.add(gain(shards(reward.shards())));
-        return parts.isEmpty() ? text("word.nothing") : join(parts);
+        return parts.isEmpty() ? text("word.nothing") : list(parts);
     }
 
-    public Component costs(long crowns, long shards, Map<String, Integer> items) {
-        List<Component> parts = new ArrayList<>();
-        items.forEach((id, n) -> parts.add(loss(items(id, n))));
-        if (crowns > 0) parts.add(loss(crowns(crowns)));
-        if (shards > 0) parts.add(loss(shards(shards)));
-        return join(parts);
-    }
-
-    /** Amounts without a sign: prices and what is missing. */
+    /** Amounts without a sign, such as what is still missing. */
     public Component amounts(long crowns, long shards, Map<String, Integer> items) {
         List<Component> parts = new ArrayList<>();
         items.forEach((id, n) -> parts.add(items(id, n)));
         if (crowns > 0) parts.add(crowns(crowns));
         if (shards > 0) parts.add(shards(shards));
-        return join(parts);
+        return list(parts);
     }
 
-    public Component prefixed(Component body) {
-        return Component.text().append(theme.prefix, body).build();
+    /** One row per item and currency, "| Crowns: +150", for the blocks of the chat. */
+    public Component rows(String sign, long crowns, long shards, Map<String, Integer> items) {
+        List<Component> rows = new ArrayList<>();
+        items.forEach((id, n) -> rows.add(row("items." + id, sign, n)));
+        if (crowns > 0) rows.add(row("currency.crowns.name", sign, crowns));
+        if (shards > 0) rows.add(row("currency.shards.name", sign, shards));
+        return Component.join(JoinConfiguration.newlines(), rows);
+    }
+
+    public Component rows(Reward reward) {
+        return rows("+", reward.crowns(), reward.shards(), reward.items());
+    }
+
+    private Component row(String name, String sign, long amount) {
+        return text("msg.row", Map.of("what", raw(name), "amount", sign + number(amount)));
+    }
+
+    /**
+     * A chat message. One line follows the prefix. Several lines are a block: the prefix stands only before its title,
+     * and an empty line above and below separates the block from the rest of the chat.
+     */
+    public Component message(List<Component> lines) {
+        List<Component> message = new ArrayList<>(lines);
+        message.set(0, Component.text().append(theme.prefix, lines.getFirst()).build());
+        if (lines.size() > 1) {
+            message.addFirst(Component.empty());
+            message.add(Component.empty());
+        }
+        return Component.join(JoinConfiguration.newlines(), message);
     }
 }

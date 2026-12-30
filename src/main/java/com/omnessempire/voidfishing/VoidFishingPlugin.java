@@ -7,6 +7,7 @@ import com.omnessempire.voidfishing.core.Loot;
 import com.omnessempire.voidfishing.core.PlayerData;
 import com.omnessempire.voidfishing.game.Effects;
 import com.omnessempire.voidfishing.game.Fishing;
+import com.omnessempire.voidfishing.game.Holograms;
 import com.omnessempire.voidfishing.game.Islands;
 import com.omnessempire.voidfishing.game.Messages;
 import com.omnessempire.voidfishing.game.Players;
@@ -48,6 +49,7 @@ public final class VoidFishingPlugin extends JavaPlugin {
     private Visuals visuals;
     private Effects effects;
     private Fishing fishing;
+    private Holograms holograms;
     private Menus menus;
     private Icons menuIcons;
     private BukkitTask autosave;
@@ -68,9 +70,10 @@ public final class VoidFishingPlugin extends JavaPlugin {
         visuals = new Visuals(this);
         effects = new Effects(this);
         fishing = new Fishing(this);
+        holograms = new Holograms(this);
         menus = new Menus(this);
         menuIcons = new Icons(this);
-        for (Listener listener : List.of(players, rods, visuals, fishing, menus)) getServer().getPluginManager().registerEvents(listener, this);
+        for (Listener listener : List.of(players, rods, visuals, fishing, holograms, menus)) getServer().getPluginManager().registerEvents(listener, this);
         registerCommand("voidfishing", "Void fishing", List.of("vf"), new VoidFishingCommand(this));
         getServer().getScheduler().runTaskTimer(this, () -> {
             fishing.tick();
@@ -78,6 +81,7 @@ public final class VoidFishingPlugin extends JavaPlugin {
             effects.tick();
         }, 1, 1);
         getServer().getScheduler().runTaskTimer(this, islands::produce, 20, 20);
+        getServer().getScheduler().runTaskTimer(this, holograms::tick, 10, 10);
         scheduleAutosave();
         getServer().getOnlinePlayers().forEach(players::load);
     }
@@ -88,6 +92,7 @@ public final class VoidFishingPlugin extends JavaPlugin {
         if (menus != null) {
             menus.shutdown();
             fishing.shutdown();
+            holograms.shutdown();
             players.saveAll();
             islands.saveDirty();
         }
@@ -200,6 +205,7 @@ public final class VoidFishingPlugin extends JavaPlugin {
     public Visuals visuals() { return visuals; }
     public Effects effects() { return effects; }
     public Fishing fishing() { return fishing; }
+    public Holograms holograms() { return holograms; }
     public Menus menus() { return menus; }
     public Icons menuIcons() { return menuIcons; }
 }

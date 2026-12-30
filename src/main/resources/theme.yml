@@ -1,17 +1,11 @@
-# The only place for the prefix and colours. Uses & codes. Reload with /vf admin reload.
-prefix: '&2&lFISHING &8» &r'
+# The only place for the prefix and colours. Uses & codes, also &#rrggbb. Reload with /vf admin reload.
 
-styles:
-  text: '&f'        # normal text
-  num: '&e'         # amounts, levels, percentages, progress, time left
-  gain: '&a'        # the + sign
-  loss: '&c'        # the - sign
-  sep: '&8'         # » | /
-  crowns: '&6'      # currency name
-  shards: '&d'      # currency name
-  enchant: '&d'     # enchant names
-  item: '&b'        # items, materials, relics, parts
-  muted: '&7'       # details, units, instructions
-  ok: '&a'          # success
-  err: '&c'         # failure
-  title: '&8'       # window titles; the window is light grey, so keep this dark
+# The start of a chat message. Without a colour code it has the accent colour.
+prefix: '&lFISHING &7» &r'
+
+# Windows, item lore, chat, action bar and holograms use only these four colours. To match another plugin, change accent.
+colors:
+  accent: '&#a879ff'  # titles, names, bars, values and actions; titles and names are also bold
+  text: '&f'          # labels and sentences
+  muted: '&7'         # descriptions and details
+  alert: '&c'         # missing, locked and failed

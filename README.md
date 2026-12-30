@@ -35,7 +35,7 @@ Sve naredbe i postavke: [docs/admin-guide.md](docs/admin-guide.md).
 
 - Naše ikone, štap i animacije: `/vf admin visuals full`. Prvo podesi isporuku paketa: [docs/resource-pack.md](docs/resource-pack.md).
 - Povratak na zadano: `/vf admin visuals vanilla`.
-- Prefiks i boje: `plugins/OmnessVoidFishing/theme.yml`, zatim `/vf admin reload`. Vrijedi za oba jezika.
+- Prefiks i četiri boje svih izbornika, poruka i holograma: `plugins/OmnessVoidFishing/theme.yml`, zatim `/vf admin reload`. Vrijedi za oba jezika.
 
 ## Build i testovi
 

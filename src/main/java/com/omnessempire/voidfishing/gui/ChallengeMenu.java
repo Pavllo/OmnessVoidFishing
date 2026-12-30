@@ -91,7 +91,7 @@ public final class ChallengeMenu extends Menu {
             return;
         }
         update();
-        plugin.messages().bar(player, "puzzle." + puzzle.type.id + ".bar", args(puzzle.status(plugin.now())));
+        plugin.messages().bar(player, "puzzle." + puzzle.type.id + ".bar", args(voice(), puzzle.status(plugin.now())));
     }
 
     /** Closing the window or losing the connection ends the challenge with whatever was already earned. */
@@ -116,9 +116,9 @@ public final class ChallengeMenu extends Menu {
         }
         plugin.players().save(data);
         Voice voice = voice();
-        Map<String, Object> args = args(puzzle.status(plugin.now()));
+        Map<String, Object> args = args(voice, puzzle.status(plugin.now()));
         args.put("enchant", voice.enchant(puzzle.type));
-        args.put("reward", voice.gains(reward));
+        args.put("reward", voice.rows(reward));
         if (success && puzzle.type == EnchantId.TREASURE_MAP) {
             if (player.isOnline()) plugin.fishing().placeTreasure(player, puzzle.level);
         } else if (puzzle.type == EnchantId.SAFECRACKER && !reward.isEmpty()) {
@@ -133,9 +133,9 @@ public final class ChallengeMenu extends Menu {
     }
 
     /** The cell's value is money; puzzles themselves know no language and pass a bare number. */
-    private Map<String, Object> args(Map<String, Object> plain) {
+    private Map<String, Object> args(Voice voice, Map<String, Object> plain) {
         Map<String, Object> args = new HashMap<>(plain);
-        if (puzzle.type == EnchantId.OVERCHARGE && args.get("value") instanceof Long value) args.put("value", voice().crowns(value));
+        if (puzzle.type == EnchantId.OVERCHARGE && args.get("value") instanceof Long value) args.put("value", voice.crowns(value));
         return args;
     }
 
@@ -153,8 +153,9 @@ public final class ChallengeMenu extends Menu {
         }
         Voice voice = voice();
         String key = "puzzle." + cell.key();
-        List<Component> lore = cell.lore() ? voice.lore(key + "-lore", args(cell.args())) : List.of();
-        ItemStack item = icon(cell.icon().equals("TILE") ? Material.BLACK_BANNER : material(cell.icon()), voice.text(key, args(cell.args())), lore);
+        Map<String, Object> args = args(voice, cell.args());
+        List<Component> lore = cell.lore() ? voice.lore(key + "-lore", args) : List.of();
+        ItemStack item = icon(cell.icon().equals("TILE") ? Material.BLACK_BANNER : material(cell.icon()), voice.text(key, args), lore);
         item.setAmount(Math.min(cell.amount(), item.getMaxStackSize()));
         item.editMeta(meta -> {
             if (cell.glow()) meta.setEnchantmentGlintOverride(true);

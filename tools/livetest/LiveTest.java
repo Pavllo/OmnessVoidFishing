@@ -149,6 +149,7 @@ public final class LiveTest extends JavaPlugin {
             Bot a = join("Tester");
             main(() -> { getServer().getPlayerExact("Tester").setOp(true); return null; });
             rod(a);
+            hologram(a);
             if (!"2".equals(System.getProperty("livetest.part"))) {
                 fishing(a);
                 enchants(a);
@@ -164,12 +165,46 @@ public final class LiveTest extends JavaPlugin {
                 visuals(a);
                 persistence(a);
             }
+            looks();
         } catch (Throwable t) {
             t.printStackTrace();
             check("script finished: " + t, false);
         }
         System.out.println("LIVETEST DONE passed=" + passed + " failed=" + failed);
         main(() -> { getServer().shutdown(); return null; });
+    }
+
+    /** Looks at everything the bots have seen so far. */
+    private void looks() {
+        var voice = vf.messages().voice(getServer().getConsoleSender());
+        List<String> theme = java.util.stream.Stream.of("num", "text", "muted", "err").map(s -> voice.styled(s, "x").color().toString().toLowerCase(Locale.ROOT)).toList();
+        check("windows, chat, action bar and displays use only the four colours " + theme + ": " + Bot.colours,
+                Bot.colours.keySet().containsAll(List.of("chat", "action bar", "display")) && Bot.colours.size() > 10
+                        && Bot.colours.values().stream().allMatch(c -> c.contains(theme.getFirst()) && theme.containsAll(c)));
+    }
+
+    /** Hooks, markers and signs of fishing, without the holograms above the docks. */
+    private List<Entity> leftovers() {
+        return main(() -> world.getEntitiesByClasses(TextDisplay.class, FishHook.class).stream()
+                .filter(e -> getServer().getOnlinePlayers().stream().noneMatch(p -> e.equals(vf.holograms().of(p)))).toList());
+    }
+
+    private TextDisplay sign(Bot bot) {
+        return main(() -> vf.holograms().of(getServer().getPlayerExact(bot.name)));
+    }
+
+    private void hologram(Bot a) {
+        await(2000, () -> sign(a) != null);
+        TextDisplay sign = sign(a);
+        check("hologram appears above the dock", sign != null && main(() -> sign.getLocation().getY() - getServer().getPlayerExact(a.name).getY()) > 2);
+        int id = sign.getEntityId();
+        check("client sees the hologram", await(1000, () -> a.entities.containsKey(id) && a.displays.getOrDefault(id, "").contains("Bok, Tester!")));
+        console("vf admin give Tester crowns 1234");
+        check("hologram follows the balance", await(2000, () -> a.displays.get(id).contains("Krune » 1.234")));
+        main(() -> getServer().getPlayerExact(a.name).teleport(new Location(world, 0.5, 100, -60)));
+        check("hologram is gone far from the dock", await(2000, () -> sign(a) == null && !a.entities.containsKey(id)));
+        home(a);
+        check("hologram comes back near the dock", await(2000, () -> sign(a) != null));
     }
 
     private void rod(Bot a) {
@@ -194,7 +229,7 @@ public final class LiveTest extends JavaPlugin {
         check("hook stops in the void", castAndWait(a, "WAITING"));
         sleep(250);
         var hook = a.entities.values().stream().filter(e -> e.getType() == net.minecraft.world.entity.EntityTypes.FISHING_BOBBER).findFirst();
-        var anchor = a.entities.values().stream().filter(e -> e.getType() == net.minecraft.world.entity.EntityTypes.TEXT_DISPLAY).findFirst();
+        var anchor = a.entities.values().stream().filter(e -> e.getType() == net.minecraft.world.entity.EntityTypes.TEXT_DISPLAY && e.getY() < 100).findFirst();
         check("client sees hook and marker", hook.isPresent() && anchor.isPresent());
         check("marker is 10 blocks below the dock: " + anchor.map(e -> e.getY()), anchor.isPresent() && Math.abs(anchor.get().getY() - 90) < 1.5);
         check("client is told what the hook is attached to", hook.isPresent() && anchor.isPresent()
@@ -208,7 +243,7 @@ public final class LiveTest extends JavaPlugin {
         a.use(YAW, PITCH);
         check("precise catch is booked", await(1000, () -> d.stat("catches") == 1 && d.stat("precise") == 1));
         sleep(150);
-        check("nothing left behind", main(() -> world.getEntitiesByClasses(TextDisplay.class, FishHook.class).isEmpty()));
+        check("nothing left behind", leftovers().isEmpty());
         check("reward is shown: " + a.bars.getLast(), !a.bars.isEmpty());
         check("particles reach the client: " + a.particles, a.particles > 0);
 
@@ -384,7 +419,7 @@ public final class LiveTest extends JavaPlugin {
     /** Aims at the X with the vanilla bobber physics: gravity 0.03, drag 0.92. */
     private void treasure(Bot a) {
         PlayerData d = data(a);
-        TextDisplay mark = main(() -> world.getEntitiesByClass(TextDisplay.class).stream().findFirst().orElse(null));
+        TextDisplay mark = (TextDisplay) leftovers().stream().filter(e -> e instanceof TextDisplay).findFirst().orElse(null);
         check("treasure X is placed", mark != null);
         if (mark == null) return;
         check("client sees the X", await(1000, () -> a.entities.values().stream().anyMatch(e -> e.getUUID().equals(mark.getUniqueId()))));
@@ -436,7 +471,7 @@ public final class LiveTest extends JavaPlugin {
         b.quit();
         await(3000, () -> player(b) == null);
         sleep(150);
-        check("quitting while fishing leaves nothing", main(() -> world.getEntitiesByClasses(TextDisplay.class, FishHook.class).isEmpty()));
+        check("quitting while fishing leaves nothing", leftovers().isEmpty());
         return join("Tester");
     }
 
@@ -574,7 +609,11 @@ public final class LiveTest extends JavaPlugin {
         a.use(YAW, PITCH);
         v.use(YAW, PITCH);
         check("two players fish at once", await(5000, () -> phase(a).equals("BITE")) & await(5000, () -> phase(v).equals("BITE")));
+        TextDisplay theirs = sign(v);
+        check("everyone sees only their own hologram", theirs != null && !theirs.equals(sign(a)) && v.displays.get(theirs.getEntityId()).contains("Bok, Visitor!")
+                && !a.entities.containsKey(theirs.getEntityId()) && !v.entities.containsKey(sign(a).getEntityId()));
         v.quit();
+        check("hologram leaves with its player", await(3000, () -> !main(theirs::isValid)));
         await(6000, () -> phase(a).equals("NONE"));
     }
 
@@ -584,10 +623,13 @@ public final class LiveTest extends JavaPlugin {
         main(() -> {
             vf.getConfig().set("resource-pack.url", "http://127.0.0.1:1/pack.zip");
             vf.getConfig().set("resource-pack.sha1", "a".repeat(40));
+            vf.getConfig().set("hologram.enabled", false);
             return null;
         });
         console("vf admin visuals full");
         check("pack is offered and optional", await(2000, () -> a.pack != null) && !a.pack.required());
+        check("hologram can be switched off", await(2000, () -> sign(a) == null));
+        main(() -> { vf.getConfig().set("hologram.enabled", true); return null; });
         a.packLoaded();
         sleep(300);
         check("rod uses the pack after loading", main(() -> getServer().getPlayerExact("Tester").getInventory().getItem(0).getItemMeta().toString()).contains("omness_void_rod"));
@@ -603,6 +645,7 @@ public final class LiveTest extends JavaPlugin {
         a.use(YAW, PITCH);
         check("catch works with animations", await(1000, () -> d.stat("catches") == catches + 1));
         console("vf admin visuals vanilla");
+        check("hologram can be switched on", await(2000, () -> sign(a) != null));
         check("vanilla look comes back", !main(() -> getServer().getPlayerExact("Tester").getInventory().getItem(0).getItemMeta().toString()).contains("omness_void_rod"));
     }
 

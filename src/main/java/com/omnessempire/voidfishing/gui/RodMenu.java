@@ -1,9 +1,9 @@
 package com.omnessempire.voidfishing.gui;
 
 import com.omnessempire.voidfishing.VoidFishingPlugin;
-import com.omnessempire.voidfishing.core.EnchantId;
 import com.omnessempire.voidfishing.core.PlayerData;
-import java.util.List;
+import com.omnessempire.voidfishing.game.Rods;
+import com.omnessempire.voidfishing.text.Voice;
 import java.util.Map;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -24,11 +24,7 @@ final class RodMenu extends Menu {
     protected void draw() {
         ItemStack rod = icon(Material.FISHING_ROD, "rod.stats", Map.of("catches", data.stat("catches"), "precise", data.stat("precise"),
                 "challenges", data.stat("challenges")));
-        List<Component> lore = new java.util.ArrayList<>(rod.lore());
-        for (EnchantId id : EnchantId.values()) {
-            if (data.level(id) > 0) lore.add(voice().enchant(id, data.level(id)).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false));
-        }
-        rod.lore(lore);
+        rod.lore(Voice.blocks(rod.lore(), Rods.enchants(voice(), data)));
         set(11, rod);
         boolean has = plugin.rods().hasValid(player);
         String state = has ? "rod.have" : data.rodToken == null ? "rod.claim" : "rod.replace";

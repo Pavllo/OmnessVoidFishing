@@ -6,12 +6,18 @@ import java.lang.reflect.Proxy;
 import java.net.InetSocketAddress;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.common.*;
@@ -24,6 +30,7 @@ import net.minecraft.server.network.EventLoopGroupHolder;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
 /** A network client without graphics: logs in over TCP and only knows what the server sends it. */
@@ -41,6 +48,10 @@ final class Bot {
     volatile String kicked;
     volatile int particles;
     volatile ClientboundResourcePackPushPacket pack;
+    /** What a text display says, by entity id. */
+    final Map<Integer, String> displays = new ConcurrentHashMap<>();
+    /** Every text colour the server sent to any bot, by place: a window title, chat, action bar or display. */
+    static final Map<String, Set<String>> colours = new ConcurrentHashMap<>();
     private final Connection connection;
     private int sequence;
 
@@ -109,19 +120,27 @@ final class Bot {
                 playing = true;
             }
             case ClientboundChunkBatchFinishedPacket p -> connection.send(new ServerboundChunkBatchReceivedPacket(25));
-            case ClientboundSystemChatPacket p -> (p.overlay() ? bars : chat).add(p.content().getString());
-            case ClientboundSetActionBarTextPacket p -> bars.add(p.text().getString());
+            case ClientboundSystemChatPacket p -> {
+                (p.overlay() ? bars : chat).add(p.content().getString());
+                // Join, death and command messages of the server itself are translated by the client.
+                if (!(p.content().getContents() instanceof TranslatableContents)) colours("chat", p.content());
+            }
+            case ClientboundSetActionBarTextPacket p -> {
+                bars.add(p.text().getString());
+                colours("action bar", p.text());
+            }
             case ClientboundOpenScreenPacket p -> {
                 window.clear();
                 windowId = p.getContainerId();
                 title = p.getTitle().getString();
+                colours("window " + title, p.getTitle());
             }
             case ClientboundContainerSetContentPacket p -> {
-                if (p.containerId() == windowId) for (int i = 0; i < p.items().size(); i++) window.put(i, p.items().get(i));
+                if (p.containerId() == windowId) for (int i = 0; i < p.items().size(); i++) show(i, p.items().get(i));
                 stateId = p.stateId();
             }
             case ClientboundContainerSetSlotPacket p -> {
-                if (p.getContainerId() == windowId) window.put(p.getSlot(), p.getItem());
+                if (p.getContainerId() == windowId) show(p.getSlot(), p.getItem());
                 stateId = p.getStateId();
             }
             case ClientboundContainerClosePacket p -> {
@@ -130,12 +149,34 @@ final class Bot {
             }
             case ClientboundAddEntityPacket p -> entities.put(p.getId(), p);
             case ClientboundRemoveEntitiesPacket p -> p.entityIds().forEach(id -> entities.remove((int) id));
-            case ClientboundSetEntityDataPacket p -> entityData.merge(p.id(), p.packedItems().toString(), (a, b) -> a + b);
+            case ClientboundSetEntityDataPacket p -> {
+                entityData.merge(p.id(), p.packedItems().toString(), (a, b) -> a + b);
+                for (var item : p.packedItems()) if (item.value() instanceof Component text) {
+                    displays.put(p.id(), text.getString());
+                    colours("display", text);
+                }
+            }
             case ClientboundLevelParticlesPacket p -> particles++;
             case ClientboundResourcePackPushPacket p -> pack = p;
             case ClientboundBundlePacket p -> p.subPackets().forEach(this::receive);
             default -> { }
         }
+    }
+
+    private void show(int slot, ItemStack item) {
+        window.put(slot, item);
+        if (title == null || item.isEmpty()) return;
+        // Items without their own name are the player's, in the lower part of the window.
+        if (item.has(DataComponents.CUSTOM_NAME)) colours("window " + title, item.getHoverName());
+        item.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines().forEach(line -> colours("window " + title, line));
+    }
+
+    private static void colours(String place, Component text) {
+        Set<String> into = colours.computeIfAbsent(place, p -> ConcurrentHashMap.newKeySet());
+        text.visitWithoutResult((style, part) -> {
+            if (!part.isBlank()) into.add(style.getColor() == null ? "none" : style.getColor().serialize().toLowerCase(java.util.Locale.ROOT));
+            return Optional.empty();
+        }, Style.EMPTY);
     }
 
     void use(float yaw, float pitch) {
@@ -174,6 +215,6 @@ final class Bot {
     }
 
     void quit() {
-        connection.disconnect(net.minecraft.network.chat.Component.literal("bye"));
+        connection.disconnect(Component.literal("bye"));
     }
 }

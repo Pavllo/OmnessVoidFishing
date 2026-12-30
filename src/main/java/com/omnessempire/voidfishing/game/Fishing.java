@@ -313,7 +313,7 @@ public final class Fishing implements Listener {
         showBite(s, 0);
     }
 
-    /** The timing strip: green segments are the precise zone, the yellow mark moves through it. */
+    /** The timing strip: full segments are the precise zone, and the mark moves through it. */
     private void showBite(Session s, long since) {
         PlayerData data = plugin.players().get(s.player);
         if (data == null) return;
@@ -324,7 +324,7 @@ public final class Fishing implements Listener {
         int cursor = Math.min(BAR_LENGTH - 1, (int) (since / segment));
         for (int i = 0; i < BAR_LENGTH; i++) {
             boolean zone = plugin.loot().isPrecise(data, (long) ((i + 0.5) * segment));
-            strip.append(voice.styled(i == cursor ? "num" : zone ? "ok" : "sep", i == cursor ? "◆" : zone ? "█" : "▬"));
+            strip.append(voice.styled(i == cursor ? "text" : zone ? "ok" : "muted", i == cursor ? "◆" : zone ? "█" : "▬"));
         }
         List<Component> parts = new ArrayList<>();
         parts.add(voice.text(plugin.loot().isPrecise(data, since) ? "bar.bite-now" : "bar.bite", Map.of("strip", strip.build())));
@@ -391,7 +391,7 @@ public final class Fishing implements Listener {
             Economy.grant(data, reward);
             data.addStat("treasures");
             plugin.players().save(data);
-            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).gains(reward)));
+            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).rows(reward)));
             plugin.effects().sound(player, Sound.ENTITY_PLAYER_LEVELUP, 1.2f);
             return;
         }
@@ -416,7 +416,7 @@ public final class Fishing implements Listener {
         if (r.combo() > 0) parts.add(voice.text("bar.combo", Map.of("done", r.combo(), "total", 5)));
         player.sendActionBar(voice.join(parts));
         if (r.pouch() > 0) {
-            plugin.messages().chat(player, "msg.pouch", Map.of("enchant", voice.enchant(EnchantId.COMBO_REEL), "reward", voice.gain(voice.crowns(r.pouch()))));
+            plugin.messages().chat(player, "msg.pouch", Map.of("enchant", voice.enchant(EnchantId.COMBO_REEL), "reward", voice.rows(Reward.crowns(r.pouch()))));
         }
         if (r.bonus() + r.secondBonus() > 0) plugin.effects().magnet(at);
         plugin.effects().sound(player, r.precise() ? Sound.BLOCK_NOTE_BLOCK_BELL : Sound.ENTITY_EXPERIENCE_ORB_PICKUP, r.precise() ? 1.0f + r.combo() * 0.15f : 1f);
@@ -440,7 +440,7 @@ public final class Fishing implements Listener {
             Reward reward = Puzzles.treasure(plugin.balance(), level);
             Economy.grant(data, reward);
             plugin.players().save(data);
-            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).gains(reward)));
+            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).rows(reward)));
             return;
         }
         removeTarget(player.getUniqueId());
