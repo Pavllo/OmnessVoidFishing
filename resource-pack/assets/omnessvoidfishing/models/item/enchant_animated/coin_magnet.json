@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "omnessvoidfishing:item/enchant/coin_magnet",
+    "layer1": "omnessvoidfishing:item/sparkle"
+  }
+}

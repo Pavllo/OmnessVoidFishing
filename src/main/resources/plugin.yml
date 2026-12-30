@@ -1,0 +1,13 @@
+name: OmnessVoidFishing
+version: '${version}'
+main: com.omnessempire.voidfishing.VoidFishingPlugin
+api-version: '${minecraftVersion}'
+description: Void fishing for the OmnessEmpire skyblock server.
+authors: [OmnessEmpire]
+permissions:
+  omnessvoidfishing.use:
+    description: Play void fishing and use /vf
+    default: true
+  omnessvoidfishing.admin:
+    description: Use /vf admin
+    default: op

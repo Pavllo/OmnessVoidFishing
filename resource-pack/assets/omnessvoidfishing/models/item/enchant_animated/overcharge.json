@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "omnessvoidfishing:item/enchant/overcharge",
+    "layer1": "omnessvoidfishing:item/sparkle"
+  }
+}

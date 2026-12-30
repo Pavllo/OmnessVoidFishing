@@ -1,0 +1,28 @@
+# Gameplay numbers: balance.yml. Prefix and colours: theme.yml. Texts: lang/.
+
+language: hr            # default for new players: hr or en
+
+storage:
+  # json (default) or sqlite. An existing server moves its data with: /vf admin migrate sqlite
+  # Changing only this line never hides existing data; the plugin stays on the backend that holds it.
+  type: json
+  autosave-seconds: 60
+
+fishing:
+  depth: 10             # blocks below the dock where the hook stops
+  area-radius: 24       # default size of the fishing area for /vf admin dock set
+  max-distance: 30      # the client cuts the line at 32 blocks, so keep this at 30 or less
+
+visuals:
+  custom-textures: false
+  custom-animations: false
+  particles: true
+  particle-density: normal   # normal or reduced
+  particle-distance: 24      # only players this close receive an effect
+  particle-limit: 120        # particles per player per second
+
+# Needed only for custom textures or animations. See docs/resource-pack.md.
+resource-pack:
+  url: ''               # direct https link to the ZIP
+  sha1: ''              # 40 hex characters, from: shasum OmnessVoidFishing-ResourcePack-*.zip
+  included-in-server-pack: false   # true when our assets are merged into the pack your server already sends

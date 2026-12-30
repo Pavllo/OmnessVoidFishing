@@ -1,0 +1,158 @@
+# All gameplay values. The economy simulation (./gradlew simulateEconomy) reads this same file.
+# Lists are per level: the first entry is level I. The number of cost entries is the maximum level.
+
+catch:
+  weights: { money: 60, item: 35, special: 5 }   # locked specials hand their weight to money/item
+  money: { min: 5, max: 14 }                     # Crowns
+  shard-chance: 0.10                             # any successful reel
+  precise-shard-chance: 0.22                     # extra roll for a precise reel
+
+timing:
+  bite-delay-ms: { min: 2200, max: 5200 }        # after the hook has settled
+  reel-window-ms: 3000                           # how long a bite stays on the line
+  precise-start-ms: 450                          # precise zone starts this long after the signal
+  precise-length-ms: 450                         # without Combo Reel
+
+items:
+  scrap_plate:      { category: material, icon: IRON_NUGGET,        value: 5,   weight: 32, min: 1, max: 3 }
+  void_rope:        { category: material, icon: STRING,             value: 6,   weight: 26, min: 1, max: 2 }
+  copper_gear:      { category: material, icon: COPPER_INGOT,       value: 8,   weight: 24, min: 1, max: 2 }
+  void_amber:       { category: material, icon: HONEYCOMB,          value: 18,  weight: 12, min: 1, max: 1 }
+  ancient_coil:     { category: material, icon: IRON_CHAIN,         value: 32,  weight: 6,  min: 1, max: 1 }
+  motor_part:       { category: part,     icon: PISTON,             value: 0,   sellable: false }
+  industrial_motor: { category: part,     icon: BLAST_FURNACE,      value: 0,   sellable: false }
+  relic_compass:    { category: relic,    icon: COMPASS,            value: 70,  rarity: common }
+  relic_mask:       { category: relic,    icon: CARVED_PUMPKIN,     value: 80,  rarity: common }
+  relic_chalice:    { category: relic,    icon: GOLDEN_APPLE,       value: 90,  rarity: common }
+  relic_idol:       { category: relic,    icon: TOTEM_OF_UNDYING,   value: 190, rarity: rare }
+  relic_crown:      { category: relic,    icon: GOLDEN_HELMET,      value: 230, rarity: rare }
+  relic_heart:      { category: relic,    icon: HEART_OF_THE_SEA,   value: 280, rarity: rare }
+  s1_snow_globe:    { category: season1,  icon: SNOWBALL,           value: 60,  rarity: common }
+  s1_music_box:     { category: season1,  icon: NOTE_BLOCK,         value: 65,  rarity: common }
+  s1_postcard:      { category: season1,  icon: PAPER,              value: 70,  rarity: common }
+  s1_tin_robot:     { category: season1,  icon: IRON_HELMET,        value: 160, rarity: rare }
+  s1_star_lantern:  { category: season1,  icon: SOUL_LANTERN,       value: 180, rarity: rare }
+  s1_first_light:   { category: season1,  icon: NETHER_STAR,        value: 260, rarity: rare }
+
+enchants:
+  coin_magnet:
+    unlock-catches: 0
+    cost-crowns: [150, 700, 2000, 5000, 11000]
+    cost-shards: [18, 45, 90, 170, 300]
+    bonus: [0.10, 0.15, 0.20, 0.30, 0.40]
+  double_hook:
+    unlock-catches: 60
+    cost-crowns: [300, 1200, 3500, 8000]
+    cost-shards: [28, 65, 130, 240]
+    chance: [0.06, 0.10, 0.14, 0.20]
+  appraiser:
+    unlock-catches: 100
+    cost-crowns: [300, 1100, 3200]
+    cost-shards: [28, 60, 120]
+    accuracy: [0.70, 0.85, 1.0]
+    multiplier: [1.8, 2.0, 2.2]
+    loss: [0.42, 0.40, 0.38]
+  combo_reel:
+    unlock-catches: 80
+    cost-crowns: [250, 900, 2800, 6500]
+    cost-shards: [24, 55, 115, 210]
+    window-bonus-ms: [60, 120, 190, 270]
+    pouch: [60, 90, 130, 190]
+  safecracker:
+    unlock-catches: 150
+    cost-crowns: [350, 1200, 3500]
+    cost-shards: [30, 70, 140]
+    reward: [120, 180, 270]
+    shards: [1, 2, 3]
+    max-steps: [4, 3, 2]
+    time-ms: [10000, 10000, 10000]
+  circuit_hook:
+    unlock-catches: 200
+    cost-crowns: [400, 1500, 4000]
+    cost-shards: [32, 80, 160]
+    time-ms: [30000, 35000, 40000]
+    motor-parts: [1, 1, 2]
+    shards: [1, 2, 3]
+    industrial-chance: [0.0, 0.30, 0.45]
+    variant: [1, 2, 3]                           # 1 simple, 2 branching, 3 branching with a blocked tile
+  keysmith:
+    unlock-catches: 220
+    cost-crowns: [350, 1200, 3200]
+    cost-shards: [30, 70, 140]
+    time-ms: [16000, 18000, 20000]
+    reward: [6, 9, 13]
+    decoys: [4, 3, 2]
+  relic_forge:
+    unlock-catches: 260
+    cost-crowns: [400, 1400, 3800]
+    cost-shards: [32, 75, 150]
+    time-ms: [15000, 17000, 20000]
+    shards: [2, 3, 4]
+    rare-chance: [0.10, 0.20, 0.35]
+  overcharge:
+    unlock-catches: 300
+    cost-crowns: [400, 1500, 4000]
+    cost-shards: [34, 80, 160]
+    base: [25, 32, 40]
+    growth: [1.35, 1.35, 1.35]
+    safe-pulses: [2, 3, 4]                       # pulses that can never burst
+    max-pulses: [7, 8, 10]                       # it always bursts by this pulse
+    pulse-ms: [1500, 1500, 1500]
+    pulse-speedup: [0.90, 0.90, 0.90]
+    shards: [1, 2, 2]
+  treasure_map:
+    unlock-catches: 350
+    cost-crowns: [450, 1600, 4200]
+    cost-shards: [36, 85, 170]
+    time-ms: [20000, 22000, 24000]
+    reward: [160, 240, 360]
+    shards: [2, 3, 5]
+    radius: [1.6, 2.0, 2.5]
+    attempts: [2, 3, 4]
+    target-ms: [60000, 75000, 90000]
+  time_capsule:
+    unlock-catches: 400
+    cost-crowns: [450, 1600, 4200]
+    cost-shards: [36, 85, 170]
+    length: [4, 4, 5]
+    show-ms: [900, 1000, 1000]
+    time-ms: [12000, 14000, 16000]
+    shards: [2, 3, 5]
+    rare-chance: [0.10, 0.22, 0.38]
+  cargo_winch:
+    unlock-catches: 450
+    cost-crowns: [500, 1800, 4600]
+    cost-shards: [38, 90, 180]
+    time-ms: [15000, 15000, 15000]
+    drift-ms: [900, 1300, 1900]
+    crowns: [150, 230, 340]
+    materials: [8, 12, 17]
+    shards: [6, 9, 13]
+    edge-share: [0.5, 0.6, 0.75]
+
+winch:
+  # Production goes to the shared island treasury. Any member can collect it into their own wallet.
+  parts:
+    frame: { crowns: 3000, items: { scrap_plate: 220 } }
+    reel:  { crowns: 4500, items: { copper_gear: 110, void_rope: 110 } }
+    motor: { crowns: 6000, items: { motor_part: 3 } }
+  # Guaranteed route to the motor parts. Each task is personal and pays out once.
+  tasks:
+    catches: { stat: catches, target: 900, item: motor_part, amount: 1 }
+    precise: { stat: precise, target: 600, item: motor_part, amount: 1 }
+    veteran: { stat: catches, target: 2500, item: motor_part, amount: 1 }
+  tiers:
+    1: { crowns-per-hour: 560 }
+    2: { crowns-per-hour: 1000, crowns: 15000, items: { industrial_motor: 1 } }
+
+simulation:                                      # assumptions about a human player
+  players: 400
+  seed: 20261230
+  max-hours: 40
+  cast-ms: 1700                                  # aim, throw, hook settles
+  recast-ms: 900
+  idle-share: 0.12                               # menus, selling, chatting
+  precise-rate: { min: 0.30, max: 0.65 }         # differs per simulated player
+  missed-rate: 0.04
+  challenge-success: { min: 0.55, max: 0.90 }
+  challenge-ms: 13000

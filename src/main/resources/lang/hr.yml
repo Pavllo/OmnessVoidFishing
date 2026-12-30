@@ -1,0 +1,527 @@
+# Placeholderi u <> dolaze iz igre, a stilovi (<num>, <item>, <muted>...) iz theme.yml. Prefiks se dodaje sam.
+
+currency:
+  crowns: { name: "Krune", one: "Kruna", few: "Krune", many: "Kruna" }
+  shards: { name: "Krhotine", one: "Krhotina", few: "Krhotine", many: "Krhotina" }
+
+word:
+  nothing: "<muted>ništa</muted>"
+  none: "nije postavljeno"
+
+rarity:
+  common: "<muted>obično</muted>"
+  rare: "<enchant>rijetko</enchant>"
+
+state:
+  normal: "<ok>normalno</ok>"
+  reduced: "<num>smanjeno</num>"
+  "on": "<ok>uključeno</ok>"
+  "off": "<err>isključeno</err>"
+
+items:
+  scrap_plate: "Limena ploča"
+  void_rope: "Void uže"
+  copper_gear: "Bakreni zupčanik"
+  void_amber: "Void jantar"
+  ancient_coil: "Drevna zavojnica"
+  motor_part: "Dio motora"
+  industrial_motor: "Industrijski motor"
+  relic_compass: "Izgubljeni kompas"
+  relic_mask: "Maska čuvara"
+  relic_chalice: "Zlatni kalež"
+  relic_idol: "Idol dubine"
+  relic_crown: "Carska kruna"
+  relic_heart: "Srce praznine"
+  s1_snow_globe: "Snježna kugla"
+  s1_music_box: "Glazbena kutija"
+  s1_postcard: "Stara razglednica"
+  s1_tin_robot: "Limeni robot"
+  s1_star_lantern: "Zvjezdana svjetiljka"
+  s1_first_light: "Prvo svjetlo"
+
+rod:
+  name: "<gain>Void Rod</gain>"
+  lore:
+    - "<muted>Vlasnik</muted> <sep>»</sep> <player>"
+    - "<muted>Zabaci s mola u void, a na znak</muted> <num>❗</num> <muted>povuci.</muted>"
+    - "<muted>Izgubljen štap vraćaš kroz</muted> <num>/vf</num><muted>.</muted>"
+
+enchants:
+  coin_magnet:
+    name: "Magnet za novčiće"
+    lore: ["<muted>Uz novčani ulov privlači dodatne novčiće.</muted>"]
+    effect: "<gain>+</gain><bonus> <crowns>Kruna</crowns> po novčanom ulovu"
+  double_hook:
+    name: "Dvostruka udica"
+    lore: ["<muted>Ponekad na istom zabacu izvučeš</muted>", "<muted>i drugi, neovisan običan ulov.</muted>"]
+    effect: "<chance> šanse za drugi ulov"
+  appraiser:
+    name: "Procjenitelj"
+    lore: ["<muted>Pokazuje vrijednost prije izvlačenja.</muted>", "<muted>Ulov jednom možeš pustiti dublje.</muted>"]
+    effect: "Točnost <accuracy>, dublje ×<multiplier> uz <loss> rizika"
+  combo_reel:
+    name: "Precizni niz"
+    lore: ["<muted>Pet preciznih povlačenja zaredom</muted>", "<muted>donosi zlatnu vrećicu.</muted>"]
+    effect: "Vrećica <pouch>, zona <gain>+</gain><window-bonus-ms> <muted>s</muted>"
+  safecracker:
+    name: "Obijanje sefa"
+    drop: "Sef"
+    lore: ["<muted>Loviš sefove. Okreni tri brojčanika</muted>", "<muted>do ciljnih brojeva.</muted>"]
+    effect: "Do <reward> i <shards>, najviše <max-steps> koraka"
+  circuit_hook:
+    name: "Strujna udica"
+    drop: "Pokvareni motor"
+    lore: ["<muted>Loviš motore. Spoji bateriju s motorom</muted>", "<muted>i dobij dijelove za vitlo.</muted>"]
+    effect: "Dijelovi <motor-parts>, industrijski motor <industrial-chance>, vrijeme <time-ms> <muted>s</muted>"
+  keysmith:
+    name: "Ključar"
+    drop: "Zaključani kovčeg"
+    lore: ["<muted>Loviš kovčege. Složi ključ</muted>", "<muted>prema profilu brave.</muted>"]
+    effect: "Nagrada <reward>, vrijeme <time-ms> <muted>s</muted>"
+  relic_forge:
+    name: "Kovač relikvija"
+    drop: "Slomljena relikvija"
+    lore: ["<muted>Loviš relikvije. Okreni četiri dijela</muted>", "<muted>prema uzorku i popuni zbirku.</muted>"]
+    effect: "Rijetka relikvija <rare-chance>, <shards>, vrijeme <time-ms> <muted>s</muted>"
+  overcharge:
+    name: "Preopterećenje"
+    drop: "Energetska ćelija"
+    lore: ["<muted>Loviš ćelije koje pulsiraju i vrijede sve više.</muted>", "<muted>Isplati prije nego što se prepune.</muted>"]
+    effect: "Početak <base>, sigurnih pulseva <safe-pulses>, najviše <max-pulses>"
+  treasure_map:
+    name: "Karta s blagom"
+    drop: "Poderana karta"
+    lore: ["<muted>Loviš karte. Spoji mol i X,</muted>", "<muted>pa preciznim zabacom izvuci blago.</muted>"]
+    effect: "Blago <reward>, polumjer <radius>, pokušaja <attempts>"
+  time_capsule:
+    name: "Vremenska kapsula"
+    drop: "Vremenska kapsula"
+    lore: ["<muted>Loviš kapsule. Zapamti slijed simbola</muted>", "<muted>i osvoji predmet prve sezone.</muted>"]
+    effect: "Simbola <length>, rijedak predmet <rare-chance>, <shards>"
+  cargo_winch:
+    name: "Teretna dizalica"
+    drop: "Teretni kontejner"
+    lore: ["<muted>Loviš kontejnere. Spusti kuku</muted>", "<muted>iznad pretinca koji želiš.</muted>"]
+    effect: "<crowns>, <materials> <item>materijala</item> ili <shards>, vjetar svakih <drift-ms> <muted>s</muted>"
+
+winch:
+  parts: { frame: "Okvir", reel: "Kalem", motor: "Motor" }
+  stats:
+    catches: "<text>Izvuci</text> <total> <text>ulova</text>"
+    precise: "<text>Precizno povuci</text> <total> <text>puta</text>"
+
+gui:
+  back: { name: "<text>« Natrag</text>" }
+  main:
+    title: "<gain>Void pecanje</gain>"
+    balance:
+      name: "<text>Stanje</text>"
+      lore: ["<crowns>", "<shards>"]
+    rod-new:
+      name: "<gain>Preuzmi Void Rod</gain>"
+      lore: ["<muted>Bez štapa nema pecanja.</muted>", "<ok>Klikni i preuzmi ga.</ok>"]
+    rod:
+      name: "<text>Moj štap</text>"
+      lore: ["<muted>Napredak, statistika i izgubljeni štap.</muted>"]
+    enchants:
+      name: "<enchant>Enchanti</enchant>"
+      lore: ["<muted>Svih 12 nadogradnji štapa.</muted>"]
+    sell:
+      name: "<text>Prodaja</text>"
+      lore: ["<muted>Vrijednost ulova</muted> <sep>»</sep> <value>"]
+    winch:
+      name: "<text>Otočno vitlo</text>"
+      lore: ["<muted>Izgradi vitlo koje zarađuje dok si na otoku.</muted>"]
+    collection:
+      name: "<item>Zbirka</item>"
+      lore: ["<muted>Relikvije i predmeti prve sezone.</muted>"]
+    settings:
+      name: "<text>Postavke i jezik</text>"
+      lore: ["<muted>Jezik, čestice i zvuk.</muted>"]
+    close:
+      name: "<err>Zatvori</err>"
+      lore: []
+  rod:
+    title: "<text>Moj štap</text>"
+    stats:
+      name: "<gain>Void Rod</gain>"
+      lore:
+        - "<muted>Ulova</muted> <sep>»</sep> <catches>"
+        - "<muted>Preciznih</muted> <sep>»</sep> <precise>"
+        - "<muted>Riješenih izazova</muted> <sep>»</sep> <challenges>"
+    have:
+      name: "<ok>Štap je kod tebe</ok>"
+      lore: ["<muted>Ako ga izgubiš, ovdje dobivaš zamjenu.</muted>"]
+    claim:
+      name: "<gain>Preuzmi Void Rod</gain>"
+      lore: ["<ok>Klikni za preuzimanje.</ok>"]
+    replace:
+      name: "<num>Vrati izgubljeni štap</num>"
+      lore:
+        - "<muted>Dobivaš novi štap sa svim enchantima.</muted>"
+        - "<muted>Stari štap zauvijek prestaje raditi.</muted>"
+        - "<ok>Klikni za zamjenu.</ok>"
+    how:
+      name: "<text>Kako se peca</text>"
+      lore:
+        - "<num>1.</num> <muted>Desnim klikom zabaci s mola u void.</muted>"
+        - "<num>2.</num> <muted>Pričekaj znak</muted> <num>❗</num><muted>.</muted>"
+        - "<num>3.</num> <muted>Povuci desnim klikom.</muted>"
+        - "<muted>U</muted> <ok>zelenoj zoni</ok> <muted>povlačenje je precizno</muted>"
+        - "<muted>i češće donosi</muted> <shards>Krhotine</shards><muted>.</muted>"
+  enchants:
+    title: "<enchant>Enchanti</enchant>"
+    level: ["<muted>Level</muted> <sep>»</sep> <level><sep>/</sep><max>"]
+    current: ["<muted>Trenutno</muted> <sep>»</sep> <effect>"]
+    next: ["<muted>Sljedeće</muted> <sep>»</sep> <effect>"]
+    price: ["<muted>Cijena</muted> <sep>»</sep> <price>"]
+    after: ["<muted>Stanje nakon kupnje</muted> <sep>»</sep> <crowns> <sep>|</sep> <shards>"]
+    missing: ["<err>Nedostaje ti</err> <sep>»</sep> <missing>"]
+    locked: ["<err>Zaključano</err> <sep>|</sep> <muted>ulova</muted> <done><sep>/</sep><total>"]
+    maxed: ["<ok>Najviši level.</ok>"]
+    click: ["<ok>Klikni za nadogradnju.</ok>"]
+  confirm:
+    title: "<text>Potvrda kupnje</text>"
+    buy:
+      name: "<ok>Kupi</ok> <enchant>"
+      lore: ["<ok>Klikni za potvrdu.</ok>"]
+    cancel:
+      name: "<err>Odustani</err>"
+      lore: []
+  sell:
+    title: "<text>Prodaja</text>"
+    line: "<item> <sep>»</sep> <total>"
+    item:
+      lore:
+        - "<muted>Komad</muted> <sep>»</sep> <price>"
+        - "<muted>Ukupno</muted> <sep>»</sep> <total>"
+        - "<ok>Lijevi klik prodaje sve ove vrste.</ok>"
+        - "<muted>Desni klik čuva od prodaje.</muted>"
+    kept:
+      lore:
+        - "<muted>Komad</muted> <sep>»</sep> <price>"
+        - "<muted>Ukupno</muted> <sep>»</sep> <total>"
+        - "<num>Sačuvano od prodaje.</num>"
+        - "<muted>Desni klik uklanja oznaku.</muted>"
+    part:
+      lore: ["<muted>Dio za vitlo. Ne prodaje se.</muted>"]
+    all:
+      name: "<ok>Prodaj sve</ok>"
+      lore: ["<muted>Ukupno</muted> <sep>»</sep> <total>", "<ok>Klikni za prodaju.</ok>"]
+    empty:
+      name: "<text>Nema ulova</text>"
+      lore: ["<muted>Predmeti iz voida stižu ovamo.</muted>"]
+  winch:
+    title: "<text>Otočno vitlo</text>"
+    no-island:
+      name: "<err>Nisi član otoka</err>"
+      lore: ["<muted>Vitlo se gradi na otoku kojem pripadaš.</muted>"]
+    build:
+      name: "<text>Izgradnja vitla</text>"
+      lore:
+        - "<muted>Otok</muted> <sep>»</sep> <island>"
+        - "<muted>Ugrađeno</muted> <sep>»</sep> <done><sep>/</sep><total>"
+        - "<muted>Donosit će</muted> <sep>»</sep> <rate> <muted>na sat</muted>"
+        - "<muted>Radi dok je barem jedan član na otoku.</muted>"
+    running:
+      name: "<ok>Vitlo radi</ok>"
+      lore: &winch
+        - "<muted>Otok</muted> <sep>»</sep> <island>"
+        - "<muted>Razina</muted> <sep>»</sep> <level>"
+        - "<muted>Zarada</muted> <sep>»</sep> <rate> <muted>na sat</muted>"
+        - "<muted>Članova na otoku</muted> <sep>»</sep> <present>"
+        - "<muted>Broj članova ne mijenja zaradu.</muted>"
+        - "<muted>Bez članova na otoku vitlo stoji.</muted>"
+    stopped:
+      name: "<err>Vitlo stoji</err>"
+      lore: *winch
+    treasury:
+      name: "<crowns>Otočna blagajna</crowns>"
+      lore:
+        - "<muted>Spremno</muted> <sep>»</sep> <amount>"
+        - "<muted>Zarada pripada cijelom otoku. Tko je</muted>"
+        - "<muted>preuzme, dobiva je u svoj novčanik.</muted>"
+        - "<ok>Klikni za preuzimanje.</ok>"
+    met: "<ok>✔</ok> <what> <done><sep>/</sep><total>"
+    unmet: "<err>✘</err> <what> <done><sep>/</sep><total>"
+    installed: ["<ok>✔ Ugrađeno.</ok>"]
+    install: ["<ok>Klikni za ugradnju.</ok>"]
+    upgrade:
+      name: "<text>Nadogradi na razinu</text> <level>"
+      lore: ["<muted>Nova zarada</muted> <sep>»</sep> <rate> <muted>na sat</muted>"]
+    upgrade-hint:
+      - "<muted>Industrijski motor popravljaš osobno:</muted>"
+      - "<enchant>Strujna udica</enchant> <num>II</num> <muted>ili viša.</muted>"
+      - "<ok>Klikni za nadogradnju.</ok>"
+    maxed:
+      name: "<ok>Najviša razina</ok>"
+      lore: []
+    task:
+      lore:
+        - "<muted>Napredak</muted> <sep>»</sep> <done><sep>/</sep><total>"
+        - "<muted>Nagrada</muted> <sep>»</sep> <reward>"
+    task-open: ["<muted>Osobni zadatak. Nagrada je zajamčena.</muted>"]
+    task-ready: ["<ok>Klikni i preuzmi nagradu.</ok>"]
+    task-claimed: ["<ok>✔ Preuzeto.</ok>"]
+  collection:
+    title: "<item>Zbirka</item>"
+    relic:
+      name: "<item>Relikvije</item>"
+      lore: ["<muted>Otkriveno</muted> <sep>»</sep> <done><sep>/</sep><total>"]
+    season1:
+      name: "<item>Prva sezona</item>"
+      lore: ["<muted>Otkriveno</muted> <sep>»</sep> <done><sep>/</sep><total>"]
+    unknown: "<muted>???</muted>"
+    found:
+      - "<rarity>"
+      - "<muted>Vrijednost</muted> <sep>»</sep> <price>"
+      - "<muted>U skladištu</muted> <sep>»</sep> <count>"
+    hint-relic: ["<rarity>", "<muted>Skriva se u slomljenim relikvijama.</muted>", "<enchant>Kovač relikvija</enchant>"]
+    hint-season1: ["<rarity>", "<muted>Čeka u vremenskoj kapsuli.</muted>", "<enchant>Vremenska kapsula</enchant>"]
+  settings:
+    title: "<text>Postavke i jezik</text>"
+    language:
+      name: "<text>Jezik</text> <sep>»</sep> <num>Hrvatski</num>"
+      lore: ["<ok>Klikni za English.</ok>"]
+    particles:
+      name: "<text>Čestice</text> <sep>»</sep> <state>"
+      lore: ["<muted>Znakovi za igru ostaju i bez čestica.</muted>", "<ok>Klikni za promjenu.</ok>"]
+    sounds:
+      name: "<text>Zvuk</text> <sep>»</sep> <state>"
+      lore: ["<ok>Klikni za promjenu.</ok>"]
+
+bar:
+  waiting: "<muted>Udica čeka u voidu...</muted>"
+  bite: "<num>❗</num> <strip> <muted>povuci u zelenom</muted>"
+  bite-now: "<num>❗</num> <strip> <ok>SADA!</ok>"
+  combo: "<enchant>Niz</enchant> <done><sep>/</sep><total>"
+  treasure: "<item>Blago!</item>"
+  appraise: "<muted>Procjena</muted> <low><sep>–</sep><high>"
+  appraise-exact: "<muted>Vrijednost</muted> <value>"
+  deeper: "<key> <muted>dublje</muted> ×<multiplier><muted>, rizik</muted> <loss>"
+  deeper-ok: "<ok>Ulov tone dublje i vrijedi više!</ok>"
+  deeper-lost: "<err>Ulov se otkinuo u dubini.</err>"
+  too-early: "<err>Prerano!</err> <muted>Pričekaj znak</muted> <num>❗</num>"
+  too-late: "<err>Prekasno.</err> <muted>Ulov je pobjegao.</muted>"
+  too-far: "<err>Predaleko.</err> <muted>Zabaci bliže molu.</muted>"
+  line-broken: "<err>Uzica je pukla.</err>"
+  precise: "<ok>Precizno!</ok>"
+  special: "<item><muted>: riješi izazov</muted>"
+  magnet: "<base> <muted>(magnet</muted> <bonus><muted>)</muted>"
+  double: "<enchant>Dvostruka udica</enchant> <reward>"
+  target: "<err>✖</err> <text>Zabaci u oznaku</text> <sep>|</sep> <muted>pokušaja</muted> <attempts> <sep>|</sep> <seconds> <muted>s</muted>"
+
+msg:
+  data-loading: "<muted>Tvoji podaci se još učitavaju. Pokušaj ponovno za trenutak.</muted>"
+  data-damaged: "<err>Tvoji podaci se ne mogu učitati.</err> Sačuvani su, javi se administratoru."
+  no-permission: "<err>Nemaš pravo na ovu naredbu.</err>"
+  players-only: "<err>Ovu naredbu može upisati samo igrač.</err>"
+  language: "Jezik je promijenjen na <num>hrvatski</num>."
+  rod-given: "Dobio si <gain>Void Rod</gain>. Zabaci s mola u void!"
+  rod-restored: "Novi <gain>Void Rod</gain> je u inventaru. Stari više ne radi."
+  rod-foreign: "<err>Ovaj štap pripada drugom igraču.</err> Svoj preuzmi kroz <num>/vf</num>."
+  rod-replaced: "<err>Ovaj štap je zamijenjen i uklonjen.</err> Novi ti radi kao i prije."
+  inventory-full: "<err>Inventar je pun.</err> Oslobodi jedno mjesto."
+  not-your-dock: "<err>Ovdje pecaju samo članovi otoka.</err>"
+  challenge-blocked: "<enchant> <sep>|</sep> <err>Izazov se nije mogao otvoriti.</err>"
+  safe-result: "Otvoreni pretinci <done><sep>/</sep><total> <sep>|</sep> <reward>"
+  challenge-won: "<enchant> <sep>|</sep> <reward>"
+  challenge-lost: "<enchant> <sep>|</sep> <err>Izazov nije uspio.</err>"
+  cell-burst: "<enchant> <sep>|</sep> <err>Ćelija se prepunila i ostala prazna.</err>"
+  discovered: "Novo u zbirci <sep>|</sep> <item>"
+  pouch: "<enchant> <sep>|</sep> Zlatna vrećica <reward>"
+  treasure-placed: "Kod mola se pojavio <err>✖</err>. Zabaci točno u njega <sep>|</sep> pokušaja <attempts> <sep>|</sep> <seconds> <muted>s</muted>"
+  treasure-missed: "<err>Promašaj</err> za <distance> <muted>blokova</muted> <sep>|</sep> preostalo pokušaja <attempts>"
+  treasure-found: "Izvukao si blago <sep>|</sep> <reward>"
+  treasure-gone: "<err>✖</err> <muted>Blago je potonulo.</muted>"
+  received: "Dobiveno <sep>|</sep> <reward>"
+  bought: "Kupljeno <sep>|</sep> <what> <sep>|</sep> <cost>"
+  sold: "Prodano <sep>|</sep> <items> <sep>|</sep> <crowns>"
+  sold-many: "<loss>-</loss><count><num>×</num> <item>predmeta</item>"
+  missing: "<err>Kupnja nije uspjela.</err> Nedostaje ti <missing>."
+  max-level: "<err>Već je na najvišoj razini.</err>"
+  locked: "<err>Još je zaključano.</err> Nastavi pecati."
+  not-member: "<err>Nisi član ovog otoka.</err>"
+  task-not-done: "<err>Zadatak još nije gotov.</err>"
+  nothing-there: "<muted>Ovdje trenutačno nema ničega.</muted>"
+  stale: "<err>Stanje se u međuvremenu promijenilo.</err> Pogledaj izbornik ponovno."
+  part-installed: "Otočno vitlo <sep>|</sep> <part> <done><sep>/</sep><total> <sep>|</sep> <cost>"
+  winch-started: "<ok>Vitlo radi!</ok> Donosi <rate> <muted>na sat</muted> dok je član na otoku."
+  winch-upgraded: "Otočno vitlo <level> <sep>|</sep> <cost> <sep>|</sep> sada donosi <rate> <muted>na sat</muted>"
+  collected: "Preuzeto iz otočne blagajne <sep>|</sep> <reward>"
+
+puzzle:
+  clock: "<muted>Preostalo</muted> <seconds> <muted>s</muted>"
+  safecracker:
+    bar: "<enchant>Obijanje sefa</enchant> <sep>|</sep> Brojčanici <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Okreni brojčanike do ciljnih brojeva</text>"
+    goal-lore:
+      - "<muted>Gore je cilj, dolje brojčanik.</muted>"
+      - "<num>Lijevi klik</num> <gain>+</gain><num>1</num><muted>,</muted> <num>desni klik</num> <loss>-</loss><num>1</num>"
+      - "<muted>Svaki otvoreni brojčanik daje trećinu novca.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: dobivaš otvoreno.</muted>"
+    target: "<muted>Cilj</muted> <sep>»</sep> <number>"
+    open: "<ok>✔ Otvoreno</ok>"
+    closed: "<err>✘ Zaključano</err>"
+    dial: "<text>Brojčanik</text> <number> <sep>»</sep> <muted>cilj</muted> <target>"
+    dial-open: "<ok>✔</ok> <number> <sep>»</sep> <muted>cilj</muted> <target>"
+  circuit_hook:
+    bar: "<enchant>Strujna udica</enchant> <sep>|</sep> Motori <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Spoji bateriju sa svakim motorom</text>"
+    goal-lore:
+      - "<num>Klik</num> <muted>okreće vodič, desni klik u drugu stranu.</muted>"
+      - "<muted>Crta pokazuje smjer.</muted> <ok>Zeleno</ok> <muted>je pod strujom.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: motor propada.</muted>"
+    source: "<err>Baterija</err>"
+    sink-on: "<ok>✔ Motor radi</ok>"
+    sink-off: "<err>✘ Motor bez struje</err>"
+    blocked: "<err>Blokirano polje</err>"
+    tile-on: "<ok>Spojeno</ok> <num><arrows></num>"
+    tile-off: "<muted>Vodič</muted> <num><arrows></num>"
+  treasure_map:
+    bar: "<enchant>Karta s blagom</enchant> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Spoji mol i X</text>"
+    goal-lore:
+      - "<num>Klik</num> <muted>okreće dio karte, desni klik u drugu stranu.</muted>"
+      - "<muted>Put prolazi kroz sva četiri dijela.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: karta propada.</muted>"
+    source: "<item>Mol</item>"
+    sink-on: "<ok>✔ X</ok>"
+    sink-off: "<err>✖ X</err>"
+    blocked: "<err>Blokirano polje</err>"
+    tile-on: "<ok>Put</ok> <num><arrows></num>"
+    tile-off: "<muted>Dio karte</muted> <num><arrows></num>"
+  keysmith:
+    bar: "<enchant>Ključar</enchant> <sep>|</sep> Zupci <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Složi ključ prema bravi</text>"
+    goal-lore:
+      - "<muted>Gornji red je brava, srednji tvoj ključ.</muted>"
+      - "<num>Klik</num> <muted>na dio u donjem redu dodaje ga ključu.</muted>"
+      - "<num>Klik</num> <muted>na zubac ključa vraća dio.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: bez nagrade.</muted>"
+    lock: "<item>Brava</item>"
+    key: "<item>Tvoj ključ</item>"
+    profile: "<muted>Visina zupca</muted> <sep>»</sep> <number>"
+    empty: "<muted>Prazno mjesto</muted>"
+    fits: "<ok>✔ Odgovara</ok> <sep>»</sep> <number>"
+    wrong: "<err>✘ Ne odgovara</err> <sep>»</sep> <number>"
+    part: "<text>Dio</text> <sep>»</sep> <number>"
+    used: "<muted>Već u ključu</muted>"
+  relic_forge:
+    bar: "<enchant>Kovač relikvija</enchant> <sep>|</sep> Dijelovi <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Okreni dijelove prema uzorku</text>"
+    goal-lore:
+      - "<muted>Gornji red je uzorak, donji su tvoji dijelovi.</muted>"
+      - "<num>Klik</num> <muted>okreće, desni klik u drugu stranu.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: relikvija se raspada.</muted>"
+    pattern: "<muted>Uzorak</muted> <num><arrows></num>"
+    piece: "<item>Dio relikvije</item> <num><arrows></num>"
+    fits: "<ok>✔ Odgovara</ok>"
+    wrong: "<err>✘ Okreni donji dio</err>"
+  overcharge:
+    bar: "<enchant>Preopterećenje</enchant> <sep>|</sep> <value> <sep>|</sep> rizik <risk>"
+    goal: "<text>Isplati prije nego što se ćelija prepuni</text>"
+    goal-lore:
+      - "<muted>Svaki puls povećava vrijednost.</muted>"
+      - "<muted>Prikazani rizik je šansa da idući puls sve uništi.</muted>"
+      - "<muted>Zatvaranje prozora isplaćuje trenutačnu vrijednost.</muted>"
+    stable: "<ok>Stabilno</ok>"
+    stable-lore: &cell ["<muted>Vrijednost</muted> <sep>»</sep> <value>", "<muted>Rizik idućeg pulsa</muted> <sep>»</sep> <risk>"]
+    unstable: "<num>Nestabilno</num>"
+    unstable-lore: *cell
+    critical: "<err>KRITIČNO</err>"
+    critical-lore: *cell
+    bar-fill: "<muted>Punjenje</muted> <done><sep>/</sep><total>"
+    cash: "<ok>Isplati</ok> <value>"
+    cash-lore: ["<ok>Klikni za isplatu.</ok>"]
+  time_capsule:
+    bar: "<enchant>Vremenska kapsula</enchant> <sep>|</sep> <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Zapamti i ponovi slijed</text>"
+    goal-lore:
+      - "<muted>Prvo gledaj simbole u sredini.</muted>"
+      - "<muted>Zatim ih klikni istim redoslijedom.</muted>"
+      - "<muted>Vrijeme teče tek kad ti ponavljaš.</muted>"
+      - "<muted>Pogreška, istek ili zatvaranje: bez nagrade.</muted>"
+    show: "<num>Zapamti!</num> <done><sep>/</sep><total>"
+    watch: "<num>Gledaj...</num>"
+    repeat: "<ok>Ponovi slijed!</ok>"
+    entered: "<ok>✔</ok> <number>"
+    pending: "<muted>Simbol</muted> <number>"
+    wait: "<muted>Pričekaj slijed</muted>"
+    button: "<ok>Odaberi</ok>"
+  cargo_winch:
+    bar: "<enchant>Teretna dizalica</enchant> <sep>|</sep> Spusti kuku <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Spusti kuku na željeni pretinac</text>"
+    goal-lore:
+      - "<muted>Strelice pomiču kuku, a vjetar je zanosi.</muted>"
+      - "<muted>Sredina pretinca daje punu nagradu, rub manje.</muted>"
+      - "<muted>Istek vremena ili zatvaranje: bez nagrade.</muted>"
+    hook: "<num>Kuka</num>"
+    rail: "<muted>Tračnica</muted>"
+    bin-crowns: "<crowns>Krune</crowns> <sep>»</sep> <value>"
+    bin-materials: "<item>Materijali</item> <sep>»</sep> <value>"
+    bin-shards: "<shards>Krhotine</shards> <sep>»</sep> <value>"
+    left: "<num>« Lijevo</num>"
+    right: "<num>Desno »</num>"
+    drop: "<ok>Spusti kuku</ok>"
+
+pack:
+  prompt: "OmnessVoidFishing: ikone i animirani štap. Bez paketa igra radi normalno."
+  loaded: "<ok>Paket je učitan.</ok> Vidiš naše ikone i štap."
+  vanilla: "Paket nije učitan. <muted>Igra radi normalno s običnim izgledom.</muted>"
+  no-url: "<err>Isporuka paketa nije podešena:</err> upiši <num>resource-pack.url</num> u config.yml, pa <num>/vf admin reload</num>."
+  bad-url: "<err>Isporuka paketa nije podešena:</err> <num>resource-pack.url</num> mora početi s https://."
+  no-sha1: "<err>Isporuka paketa nije podešena:</err> <num>resource-pack.sha1</num> mora imati 40 hex znakova."
+
+help:
+  player:
+    - "<gain>Void pecanje</gain>"
+    - "<num>/vf</num> <sep>»</sep> <muted>izbornik i početni štap</muted>"
+    - "<num>/vf lang hr|en</num> <sep>»</sep> <muted>jezik</muted>"
+  admin:
+    - "<gain>Void pecanje</gain> <sep>|</sep> <text>administracija</text>"
+    - "<num>/vf admin island create</num> [id] [polumjer] <sep>»</sep> <muted>otok oko tebe</muted>"
+    - "<num>/vf admin dock set</num> [id] [polumjer] <sep>»</sep> <muted>mol i područje gdje stojiš</muted>"
+    - "<num>/vf admin dock public</num> [id] true|false <sep>»</sep> <muted>tko smije pecati</muted>"
+    - "<num>/vf admin area pos1|pos2|set</num> <sep>»</sep> <muted>ručno područje</muted>"
+    - "<num>/vf admin island info|list|owner|addmember|removemember|delete</num>"
+    - "<num>/vf admin visuals vanilla|full</num> <sep>»</sep> <muted>izgled</muted>"
+    - "<num>/vf admin give|enchant|catch</num> <sep>»</sep> <muted>testiranje</muted>"
+    - "<num>/vf admin backup</num><sep>,</sep> <num>migrate sqlite</num><sep>,</sep> <num>reload</num>"
+
+admin:
+  usage: "<muted>Upotreba</muted> <sep>»</sep> <num><usage></num>"
+  failed: "<err>Nije uspjelo:</err> <reason>"
+  reloaded: "<ok>Konfiguracija je učitana.</ok>"
+  reload-failed: "<err>Stara konfiguracija ostaje.</err> <reason>"
+  no-island: "<err>Nema otoka</err> <num><island></num>."
+  not-online: "<err>Igrač nije na serveru:</err> <player>"
+  island-exists: "<err>Otok već postoji:</err> <num><island></num>"
+  island-created: "Otok <num><island></num> je spremljen <sep>|</sep> <muted>područje</muted> <num><region></num>"
+  next-dock: "Stani na rub mola, okreni se prema voidu i upiši <num><usage></num>"
+  island-count: "Otoka <sep>|</sep> <count>"
+  island-line: "<num><island></num> <sep>|</sep> <muted>vlasnik</muted> <owner> <sep>|</sep> <muted>članova</muted> <count>"
+  island-info: "<num><island></num> <sep>|</sep> <muted>vlasnik</muted> <owner> <sep>|</sep> <muted>članovi</muted> <members> <sep>|</sep> <muted>svijet</muted> <world> <sep>|</sep> <muted>otok</muted> <num><region></num> <sep>|</sep> <muted>mol</muted> <num><dock></num> <sep>|</sep> <muted>pecanje</muted> <num><area></num> <sep>|</sep> <muted>vitlo</muted> <level>"
+  island-delete-confirm: "<err>Trajno briše otok</err> <num><island></num><text>, vitlo razine</text> <level> <text>i blagajnu</text> <amount><text>. Za potvrdu dodaj</text> <num>confirm</num>."
+  island-deleted: "Otok <num><island></num> je obrisan."
+  not-a-member: "<err>Nije član otoka:</err> <player> <sep>|</sep> <num><island></num>"
+  owner-stays: "<err>Vlasnik se ne može ukloniti:</err> <player> <sep>|</sep> <num><island></num>"
+  members-saved: "Spremljeno <num><island></num> <sep>|</sep> <muted>vlasnik</muted> <owner> <sep>|</sep> <muted>članovi</muted> <members>"
+  dock-public: "Na molu <num><island></num> sada smiju pecati svi."
+  dock-private: "Na molu <num><island></num> sada pecaju samo članovi."
+  wrong-world: "<err>Otok je u svijetu</err> <num><world></num>."
+  dock-saved: "Mol <num><island></num> je spremljen <sep>|</sep> <num><dock></num> <sep>|</sep> <muted>pecanje</muted> <num><area></num>"
+  dock-hint: "<muted>Uzmi štap kroz</muted> <num>/vf</num> <muted>i zabaci u void.</muted>"
+  corner: "Kut <num><name></num> <sep>|</sep> <num><place></num>"
+  corners-missing: "<err>Prvo postavi mol, pos1 i pos2 u svijetu otoka.</err>"
+  area-shallow: "<err>Područje mora sezati barem do visine</err> <height><err>, gdje staje udica.</err>"
+  area-saved: "Područje pecanja <num><island></num> <sep>|</sep> <num><area></num>"
+  visuals-vanilla: "Izgled <num>vanilla</num> <sep>|</sep> <muted>teksture i animacije ugašene, čestice rade. Vrijedi odmah.</muted>"
+  visuals-full: "Izgled <num>full</num> <sep>|</sep> <muted>čestice rade odmah, a ikone, štap i animacije kad igrač učita paket.</muted>"
+  migrating: "<muted>Izrađujem backup i prenosim podatke...</muted>"
+  migrated: "<ok>SQLite je aktivan i provjeren.</ok> <muted>Igrača</muted> <players> <sep>|</sep> <muted>otoka</muted> <islands> <sep>|</sep> <crowns> <sep>|</sep> <shards> <sep>|</sep> <muted>backup</muted> <path>"
+  migrate-kept: "JSON ostaje aktivan i nepromijenjen."
+  backup-done: "<ok>Backup je spremljen</ok> <sep>|</sep> <path>"
+  given: "<player> <sep>|</sep> <reward>"
+  enchant-set: "<player> <sep>|</sep> <enchant>"
+  catch-set: "<player> <sep>|</sep> <muted>sljedeći ulov je</muted> <enchant>"

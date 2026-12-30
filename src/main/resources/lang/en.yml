@@ -1,0 +1,527 @@
+# Placeholders in <> come from the game, styles (<num>, <item>, <muted>...) from theme.yml. The prefix is automatic.
+
+currency:
+  crowns: { name: "Crowns", one: "Crown", few: "Crowns", many: "Crowns" }
+  shards: { name: "Shards", one: "Shard", few: "Shards", many: "Shards" }
+
+word:
+  nothing: "<muted>nothing</muted>"
+  none: "not set"
+
+rarity:
+  common: "<muted>common</muted>"
+  rare: "<enchant>rare</enchant>"
+
+state:
+  normal: "<ok>normal</ok>"
+  reduced: "<num>reduced</num>"
+  "on": "<ok>on</ok>"
+  "off": "<err>off</err>"
+
+items:
+  scrap_plate: "Scrap Plate"
+  void_rope: "Void Rope"
+  copper_gear: "Copper Gear"
+  void_amber: "Void Amber"
+  ancient_coil: "Ancient Coil"
+  motor_part: "Motor Part"
+  industrial_motor: "Industrial Motor"
+  relic_compass: "Lost Compass"
+  relic_mask: "Guardian Mask"
+  relic_chalice: "Golden Chalice"
+  relic_idol: "Idol of the Deep"
+  relic_crown: "Imperial Crown"
+  relic_heart: "Heart of the Void"
+  s1_snow_globe: "Snow Globe"
+  s1_music_box: "Music Box"
+  s1_postcard: "Old Postcard"
+  s1_tin_robot: "Tin Robot"
+  s1_star_lantern: "Star Lantern"
+  s1_first_light: "First Light"
+
+rod:
+  name: "<gain>Void Rod</gain>"
+  lore:
+    - "<muted>Owner</muted> <sep>»</sep> <player>"
+    - "<muted>Cast from a dock into the void and reel on</muted> <num>❗</num><muted>.</muted>"
+    - "<muted>Lost it? Get it back with</muted> <num>/vf</num><muted>.</muted>"
+
+enchants:
+  coin_magnet:
+    name: "Coin Magnet"
+    lore: ["<muted>Pulls in extra coins with every money catch.</muted>"]
+    effect: "<gain>+</gain><bonus> <crowns>Crowns</crowns> per money catch"
+  double_hook:
+    name: "Double Hook"
+    lore: ["<muted>Sometimes the same cast also brings up</muted>", "<muted>a second, independent ordinary catch.</muted>"]
+    effect: "<chance> chance of a second catch"
+  appraiser:
+    name: "Appraiser"
+    lore: ["<muted>Shows the value before you reel.</muted>", "<muted>You may let the catch sink deeper once.</muted>"]
+    effect: "Accuracy <accuracy>, deeper ×<multiplier> at <loss> risk"
+  combo_reel:
+    name: "Combo Reel"
+    lore: ["<muted>Five precise reels in a row</muted>", "<muted>earn a golden pouch.</muted>"]
+    effect: "Pouch <pouch>, zone <gain>+</gain><window-bonus-ms> <muted>s</muted>"
+  safecracker:
+    name: "Safecracker"
+    drop: "Safe"
+    lore: ["<muted>You can hook safes. Turn three dials</muted>", "<muted>to their target numbers.</muted>"]
+    effect: "Up to <reward> and <shards>, at most <max-steps> steps"
+  circuit_hook:
+    name: "Circuit Hook"
+    drop: "Broken Motor"
+    lore: ["<muted>You can hook motors. Connect the battery</muted>", "<muted>to the motor and earn winch parts.</muted>"]
+    effect: "Parts <motor-parts>, industrial motor <industrial-chance>, time <time-ms> <muted>s</muted>"
+  keysmith:
+    name: "Keysmith"
+    drop: "Locked Chest"
+    lore: ["<muted>You can hook chests. Build the key</muted>", "<muted>that matches the lock.</muted>"]
+    effect: "Reward <reward>, time <time-ms> <muted>s</muted>"
+  relic_forge:
+    name: "Relic Forge"
+    drop: "Broken Relic"
+    lore: ["<muted>You can hook relics. Turn four pieces</muted>", "<muted>to the pattern and fill your collection.</muted>"]
+    effect: "Rare relic <rare-chance>, <shards>, time <time-ms> <muted>s</muted>"
+  overcharge:
+    name: "Overcharge"
+    drop: "Energy Cell"
+    lore: ["<muted>You can hook cells that pulse and gain value.</muted>", "<muted>Cash out before they overload.</muted>"]
+    effect: "Starts at <base>, safe pulses <safe-pulses>, at most <max-pulses>"
+  treasure_map:
+    name: "Treasure Map"
+    drop: "Torn Map"
+    lore: ["<muted>You can hook maps. Connect the dock to the X,</muted>", "<muted>then pull up the treasure with a precise cast.</muted>"]
+    effect: "Treasure <reward>, radius <radius>, attempts <attempts>"
+  time_capsule:
+    name: "Time Capsule"
+    drop: "Time Capsule"
+    lore: ["<muted>You can hook capsules. Remember the symbols</muted>", "<muted>and win a season one collectible.</muted>"]
+    effect: "Symbols <length>, rare item <rare-chance>, <shards>"
+  cargo_winch:
+    name: "Cargo Winch"
+    drop: "Cargo Container"
+    lore: ["<muted>You can hook containers. Drop the hook</muted>", "<muted>over the bin you want.</muted>"]
+    effect: "<crowns>, <materials> <item>materials</item> or <shards>, wind every <drift-ms> <muted>s</muted>"
+
+winch:
+  parts: { frame: "Frame", reel: "Reel", motor: "Motor" }
+  stats:
+    catches: "<text>Land</text> <total> <text>catches</text>"
+    precise: "<text>Reel precisely</text> <total> <text>times</text>"
+
+gui:
+  back: { name: "<text>« Back</text>" }
+  main:
+    title: "<gain>Void Fishing</gain>"
+    balance:
+      name: "<text>Balance</text>"
+      lore: ["<crowns>", "<shards>"]
+    rod-new:
+      name: "<gain>Claim your Void Rod</gain>"
+      lore: ["<muted>No rod, no fishing.</muted>", "<ok>Click to claim it.</ok>"]
+    rod:
+      name: "<text>My rod</text>"
+      lore: ["<muted>Progress, statistics and lost rods.</muted>"]
+    enchants:
+      name: "<enchant>Enchants</enchant>"
+      lore: ["<muted>All 12 rod upgrades.</muted>"]
+    sell:
+      name: "<text>Sell</text>"
+      lore: ["<muted>Catch value</muted> <sep>»</sep> <value>"]
+    winch:
+      name: "<text>Island winch</text>"
+      lore: ["<muted>Build a winch that earns while you are on your island.</muted>"]
+    collection:
+      name: "<item>Collection</item>"
+      lore: ["<muted>Relics and season one items.</muted>"]
+    settings:
+      name: "<text>Settings and language</text>"
+      lore: ["<muted>Language, particles and sound.</muted>"]
+    close:
+      name: "<err>Close</err>"
+      lore: []
+  rod:
+    title: "<text>My rod</text>"
+    stats:
+      name: "<gain>Void Rod</gain>"
+      lore:
+        - "<muted>Catches</muted> <sep>»</sep> <catches>"
+        - "<muted>Precise</muted> <sep>»</sep> <precise>"
+        - "<muted>Challenges solved</muted> <sep>»</sep> <challenges>"
+    have:
+      name: "<ok>You have your rod</ok>"
+      lore: ["<muted>If you lose it, get a replacement here.</muted>"]
+    claim:
+      name: "<gain>Claim your Void Rod</gain>"
+      lore: ["<ok>Click to claim.</ok>"]
+    replace:
+      name: "<num>Restore a lost rod</num>"
+      lore:
+        - "<muted>You get a new rod with all your enchants.</muted>"
+        - "<muted>The old rod stops working for good.</muted>"
+        - "<ok>Click to replace.</ok>"
+    how:
+      name: "<text>How to fish</text>"
+      lore:
+        - "<num>1.</num> <muted>Right-click to cast from the dock into the void.</muted>"
+        - "<num>2.</num> <muted>Wait for</muted> <num>❗</num><muted>.</muted>"
+        - "<num>3.</num> <muted>Right-click to reel.</muted>"
+        - "<muted>Reeling in the</muted> <ok>green zone</ok> <muted>is precise</muted>"
+        - "<muted>and brings</muted> <shards>Shards</shards> <muted>more often.</muted>"
+  enchants:
+    title: "<enchant>Enchants</enchant>"
+    level: ["<muted>Level</muted> <sep>»</sep> <level><sep>/</sep><max>"]
+    current: ["<muted>Current</muted> <sep>»</sep> <effect>"]
+    next: ["<muted>Next</muted> <sep>»</sep> <effect>"]
+    price: ["<muted>Price</muted> <sep>»</sep> <price>"]
+    after: ["<muted>Balance after purchase</muted> <sep>»</sep> <crowns> <sep>|</sep> <shards>"]
+    missing: ["<err>You still need</err> <sep>»</sep> <missing>"]
+    locked: ["<err>Locked</err> <sep>|</sep> <muted>catches</muted> <done><sep>/</sep><total>"]
+    maxed: ["<ok>Maximum level.</ok>"]
+    click: ["<ok>Click to upgrade.</ok>"]
+  confirm:
+    title: "<text>Confirm purchase</text>"
+    buy:
+      name: "<ok>Buy</ok> <enchant>"
+      lore: ["<ok>Click to confirm.</ok>"]
+    cancel:
+      name: "<err>Cancel</err>"
+      lore: []
+  sell:
+    title: "<text>Sell</text>"
+    line: "<item> <sep>»</sep> <total>"
+    item:
+      lore:
+        - "<muted>Each</muted> <sep>»</sep> <price>"
+        - "<muted>Total</muted> <sep>»</sep> <total>"
+        - "<ok>Left-click sells all of this kind.</ok>"
+        - "<muted>Right-click keeps it from being sold.</muted>"
+    kept:
+      lore:
+        - "<muted>Each</muted> <sep>»</sep> <price>"
+        - "<muted>Total</muted> <sep>»</sep> <total>"
+        - "<num>Kept from being sold.</num>"
+        - "<muted>Right-click removes the mark.</muted>"
+    part:
+      lore: ["<muted>A winch part. It cannot be sold.</muted>"]
+    all:
+      name: "<ok>Sell everything</ok>"
+      lore: ["<muted>Total</muted> <sep>»</sep> <total>", "<ok>Click to sell.</ok>"]
+    empty:
+      name: "<text>No catches</text>"
+      lore: ["<muted>Items from the void arrive here.</muted>"]
+  winch:
+    title: "<text>Island winch</text>"
+    no-island:
+      name: "<err>You are not on an island team</err>"
+      lore: ["<muted>A winch is built on an island you belong to.</muted>"]
+    build:
+      name: "<text>Winch construction</text>"
+      lore:
+        - "<muted>Island</muted> <sep>»</sep> <island>"
+        - "<muted>Installed</muted> <sep>»</sep> <done><sep>/</sep><total>"
+        - "<muted>Will earn</muted> <sep>»</sep> <rate> <muted>per hour</muted>"
+        - "<muted>Runs while at least one member is on the island.</muted>"
+    running:
+      name: "<ok>The winch is running</ok>"
+      lore: &winch
+        - "<muted>Island</muted> <sep>»</sep> <island>"
+        - "<muted>Tier</muted> <sep>»</sep> <level>"
+        - "<muted>Earns</muted> <sep>»</sep> <rate> <muted>per hour</muted>"
+        - "<muted>Members on the island</muted> <sep>»</sep> <present>"
+        - "<muted>More members do not change the rate.</muted>"
+        - "<muted>With nobody on the island it stops.</muted>"
+    stopped:
+      name: "<err>The winch has stopped</err>"
+      lore: *winch
+    treasury:
+      name: "<crowns>Island treasury</crowns>"
+      lore:
+        - "<muted>Ready</muted> <sep>»</sep> <amount>"
+        - "<muted>Earnings belong to the whole island. Whoever</muted>"
+        - "<muted>collects them gets them in their own wallet.</muted>"
+        - "<ok>Click to collect.</ok>"
+    met: "<ok>✔</ok> <what> <done><sep>/</sep><total>"
+    unmet: "<err>✘</err> <what> <done><sep>/</sep><total>"
+    installed: ["<ok>✔ Installed.</ok>"]
+    install: ["<ok>Click to install.</ok>"]
+    upgrade:
+      name: "<text>Upgrade to tier</text> <level>"
+      lore: ["<muted>New rate</muted> <sep>»</sep> <rate> <muted>per hour</muted>"]
+    upgrade-hint:
+      - "<muted>Repair the industrial motor yourself with</muted>"
+      - "<enchant>Circuit Hook</enchant> <num>II</num> <muted>or higher.</muted>"
+      - "<ok>Click to upgrade.</ok>"
+    maxed:
+      name: "<ok>Maximum tier</ok>"
+      lore: []
+    task:
+      lore:
+        - "<muted>Progress</muted> <sep>»</sep> <done><sep>/</sep><total>"
+        - "<muted>Reward</muted> <sep>»</sep> <reward>"
+    task-open: ["<muted>Personal task. The reward is guaranteed.</muted>"]
+    task-ready: ["<ok>Click to claim the reward.</ok>"]
+    task-claimed: ["<ok>✔ Claimed.</ok>"]
+  collection:
+    title: "<item>Collection</item>"
+    relic:
+      name: "<item>Relics</item>"
+      lore: ["<muted>Discovered</muted> <sep>»</sep> <done><sep>/</sep><total>"]
+    season1:
+      name: "<item>Season one</item>"
+      lore: ["<muted>Discovered</muted> <sep>»</sep> <done><sep>/</sep><total>"]
+    unknown: "<muted>???</muted>"
+    found:
+      - "<rarity>"
+      - "<muted>Value</muted> <sep>»</sep> <price>"
+      - "<muted>In storage</muted> <sep>»</sep> <count>"
+    hint-relic: ["<rarity>", "<muted>Hidden inside broken relics.</muted>", "<enchant>Relic Forge</enchant>"]
+    hint-season1: ["<rarity>", "<muted>Waiting in a time capsule.</muted>", "<enchant>Time Capsule</enchant>"]
+  settings:
+    title: "<text>Settings and language</text>"
+    language:
+      name: "<text>Language</text> <sep>»</sep> <num>English</num>"
+      lore: ["<ok>Click for Hrvatski.</ok>"]
+    particles:
+      name: "<text>Particles</text> <sep>»</sep> <state>"
+      lore: ["<muted>Every gameplay signal also works without them.</muted>", "<ok>Click to change.</ok>"]
+    sounds:
+      name: "<text>Sound</text> <sep>»</sep> <state>"
+      lore: ["<ok>Click to change.</ok>"]
+
+bar:
+  waiting: "<muted>The hook waits in the void...</muted>"
+  bite: "<num>❗</num> <strip> <muted>reel in the green</muted>"
+  bite-now: "<num>❗</num> <strip> <ok>NOW!</ok>"
+  combo: "<enchant>Combo</enchant> <done><sep>/</sep><total>"
+  treasure: "<item>Treasure!</item>"
+  appraise: "<muted>Estimate</muted> <low><sep>–</sep><high>"
+  appraise-exact: "<muted>Value</muted> <value>"
+  deeper: "<key> <muted>deeper</muted> ×<multiplier><muted>, risk</muted> <loss>"
+  deeper-ok: "<ok>The catch sinks deeper and is worth more!</ok>"
+  deeper-lost: "<err>The catch broke off in the deep.</err>"
+  too-early: "<err>Too early!</err> <muted>Wait for</muted> <num>❗</num>"
+  too-late: "<err>Too late.</err> <muted>The catch got away.</muted>"
+  too-far: "<err>Too far.</err> <muted>Cast closer to the dock.</muted>"
+  line-broken: "<err>The line broke.</err>"
+  precise: "<ok>Precise!</ok>"
+  special: "<item><muted>: solve the challenge</muted>"
+  magnet: "<base> <muted>(magnet</muted> <bonus><muted>)</muted>"
+  double: "<enchant>Double Hook</enchant> <reward>"
+  target: "<err>✖</err> <text>Cast at the mark</text> <sep>|</sep> <muted>attempts</muted> <attempts> <sep>|</sep> <seconds> <muted>s</muted>"
+
+msg:
+  data-loading: "<muted>Your data is still loading. Try again in a moment.</muted>"
+  data-damaged: "<err>Your data could not be loaded.</err> It has been kept safe, please contact an administrator."
+  no-permission: "<err>You may not use this command.</err>"
+  players-only: "<err>Only a player can use this command.</err>"
+  language: "Language changed to <num>English</num>."
+  rod-given: "You received a <gain>Void Rod</gain>. Cast it from a dock into the void!"
+  rod-restored: "Your new <gain>Void Rod</gain> is in your inventory. The old one no longer works."
+  rod-foreign: "<err>This rod belongs to another player.</err> Get your own with <num>/vf</num>."
+  rod-replaced: "<err>This rod was replaced and has been removed.</err> Your new one works as before."
+  inventory-full: "<err>Your inventory is full.</err> Free up one slot."
+  not-your-dock: "<err>Only island members may fish here.</err>"
+  challenge-blocked: "<enchant> <sep>|</sep> <err>The challenge could not be opened.</err>"
+  safe-result: "Compartments opened <done><sep>/</sep><total> <sep>|</sep> <reward>"
+  challenge-won: "<enchant> <sep>|</sep> <reward>"
+  challenge-lost: "<enchant> <sep>|</sep> <err>Challenge failed.</err>"
+  cell-burst: "<enchant> <sep>|</sep> <err>The cell overloaded and is empty.</err>"
+  discovered: "New in your collection <sep>|</sep> <item>"
+  pouch: "<enchant> <sep>|</sep> Golden pouch <reward>"
+  treasure-placed: "An <err>✖</err> appeared near the dock. Cast right at it <sep>|</sep> attempts <attempts> <sep>|</sep> <seconds> <muted>s</muted>"
+  treasure-missed: "<err>Missed</err> by <distance> <muted>blocks</muted> <sep>|</sep> attempts left <attempts>"
+  treasure-found: "You pulled up the treasure <sep>|</sep> <reward>"
+  treasure-gone: "<err>✖</err> <muted>The treasure sank.</muted>"
+  received: "Received <sep>|</sep> <reward>"
+  bought: "Bought <sep>|</sep> <what> <sep>|</sep> <cost>"
+  sold: "Sold <sep>|</sep> <items> <sep>|</sep> <crowns>"
+  sold-many: "<loss>-</loss><count><num>×</num> <item>items</item>"
+  missing: "<err>Purchase failed.</err> You still need <missing>."
+  max-level: "<err>Already at the maximum.</err>"
+  locked: "<err>Still locked.</err> Keep fishing."
+  not-member: "<err>You are not a member of this island.</err>"
+  task-not-done: "<err>This task is not finished yet.</err>"
+  nothing-there: "<muted>There is nothing here right now.</muted>"
+  stale: "<err>Something changed in the meantime.</err> Check the menu again."
+  part-installed: "Island winch <sep>|</sep> <part> <done><sep>/</sep><total> <sep>|</sep> <cost>"
+  winch-started: "<ok>The winch is running!</ok> It earns <rate> <muted>per hour</muted> while a member is on the island."
+  winch-upgraded: "Island winch <level> <sep>|</sep> <cost> <sep>|</sep> now earns <rate> <muted>per hour</muted>"
+  collected: "Collected from the island treasury <sep>|</sep> <reward>"
+
+puzzle:
+  clock: "<muted>Time left</muted> <seconds> <muted>s</muted>"
+  safecracker:
+    bar: "<enchant>Safecracker</enchant> <sep>|</sep> Dials <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Turn the dials to the target numbers</text>"
+    goal-lore:
+      - "<muted>Target on top, dial below.</muted>"
+      - "<num>Left-click</num> <gain>+</gain><num>1</num><muted>,</muted> <num>right-click</num> <loss>-</loss><num>1</num>"
+      - "<muted>Every open dial pays a third of the money.</muted>"
+      - "<muted>Time up or closed: you keep what is open.</muted>"
+    target: "<muted>Target</muted> <sep>»</sep> <number>"
+    open: "<ok>✔ Open</ok>"
+    closed: "<err>✘ Locked</err>"
+    dial: "<text>Dial</text> <number> <sep>»</sep> <muted>target</muted> <target>"
+    dial-open: "<ok>✔</ok> <number> <sep>»</sep> <muted>target</muted> <target>"
+  circuit_hook:
+    bar: "<enchant>Circuit Hook</enchant> <sep>|</sep> Motors <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Connect the battery to every motor</text>"
+    goal-lore:
+      - "<num>Click</num> <muted>turns a wire, right-click turns it back.</muted>"
+      - "<muted>The line shows its direction.</muted> <ok>Green</ok> <muted>has power.</muted>"
+      - "<muted>Time up or closed: the motor is lost.</muted>"
+    source: "<err>Battery</err>"
+    sink-on: "<ok>✔ Motor running</ok>"
+    sink-off: "<err>✘ Motor without power</err>"
+    blocked: "<err>Blocked tile</err>"
+    tile-on: "<ok>Connected</ok> <num><arrows></num>"
+    tile-off: "<muted>Wire</muted> <num><arrows></num>"
+  treasure_map:
+    bar: "<enchant>Treasure Map</enchant> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Connect the dock to the X</text>"
+    goal-lore:
+      - "<num>Click</num> <muted>turns a piece, right-click turns it back.</muted>"
+      - "<muted>The path runs through all four pieces.</muted>"
+      - "<muted>Time up or closed: the map is lost.</muted>"
+    source: "<item>Dock</item>"
+    sink-on: "<ok>✔ X</ok>"
+    sink-off: "<err>✖ X</err>"
+    blocked: "<err>Blocked tile</err>"
+    tile-on: "<ok>Path</ok> <num><arrows></num>"
+    tile-off: "<muted>Map piece</muted> <num><arrows></num>"
+  keysmith:
+    bar: "<enchant>Keysmith</enchant> <sep>|</sep> Teeth <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Build the key that fits the lock</text>"
+    goal-lore:
+      - "<muted>The top row is the lock, the middle row your key.</muted>"
+      - "<num>Click</num> <muted>a part in the bottom row to add it.</muted>"
+      - "<num>Click</num> <muted>a tooth of the key to take it back.</muted>"
+      - "<muted>Time up or closed: no reward.</muted>"
+    lock: "<item>Lock</item>"
+    key: "<item>Your key</item>"
+    profile: "<muted>Tooth height</muted> <sep>»</sep> <number>"
+    empty: "<muted>Empty</muted>"
+    fits: "<ok>✔ Fits</ok> <sep>»</sep> <number>"
+    wrong: "<err>✘ Does not fit</err> <sep>»</sep> <number>"
+    part: "<text>Part</text> <sep>»</sep> <number>"
+    used: "<muted>Already in the key</muted>"
+  relic_forge:
+    bar: "<enchant>Relic Forge</enchant> <sep>|</sep> Pieces <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Turn the pieces to match the pattern</text>"
+    goal-lore:
+      - "<muted>The top row is the pattern, below are your pieces.</muted>"
+      - "<num>Click</num> <muted>turns a piece, right-click turns it back.</muted>"
+      - "<muted>Time up or closed: the relic falls apart.</muted>"
+    pattern: "<muted>Pattern</muted> <num><arrows></num>"
+    piece: "<item>Relic piece</item> <num><arrows></num>"
+    fits: "<ok>✔ Matches</ok>"
+    wrong: "<err>✘ Turn the piece below</err>"
+  overcharge:
+    bar: "<enchant>Overcharge</enchant> <sep>|</sep> <value> <sep>|</sep> risk <risk>"
+    goal: "<text>Cash out before the cell overloads</text>"
+    goal-lore:
+      - "<muted>Every pulse raises the value.</muted>"
+      - "<muted>The risk shown is the chance that the next pulse destroys it.</muted>"
+      - "<muted>Closing the window cashes out the current value.</muted>"
+    stable: "<ok>Stable</ok>"
+    stable-lore: &cell ["<muted>Value</muted> <sep>»</sep> <value>", "<muted>Risk of the next pulse</muted> <sep>»</sep> <risk>"]
+    unstable: "<num>Unstable</num>"
+    unstable-lore: *cell
+    critical: "<err>CRITICAL</err>"
+    critical-lore: *cell
+    bar-fill: "<muted>Charge</muted> <done><sep>/</sep><total>"
+    cash: "<ok>Cash out</ok> <value>"
+    cash-lore: ["<ok>Click to cash out.</ok>"]
+  time_capsule:
+    bar: "<enchant>Time Capsule</enchant> <sep>|</sep> <done><sep>/</sep><total> <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Remember and repeat the sequence</text>"
+    goal-lore:
+      - "<muted>First watch the symbols in the middle.</muted>"
+      - "<muted>Then click them in the same order.</muted>"
+      - "<muted>Time only runs while you repeat.</muted>"
+      - "<muted>Mistake, time up or closed: no reward.</muted>"
+    show: "<num>Remember!</num> <done><sep>/</sep><total>"
+    watch: "<num>Watch...</num>"
+    repeat: "<ok>Repeat the sequence!</ok>"
+    entered: "<ok>✔</ok> <number>"
+    pending: "<muted>Symbol</muted> <number>"
+    wait: "<muted>Wait for the sequence</muted>"
+    button: "<ok>Choose</ok>"
+  cargo_winch:
+    bar: "<enchant>Cargo Winch</enchant> <sep>|</sep> Drop the hook <sep>|</sep> <seconds> <muted>s</muted>"
+    goal: "<text>Drop the hook on the bin you want</text>"
+    goal-lore:
+      - "<muted>Arrows move the hook, wind pushes it.</muted>"
+      - "<muted>The middle of a bin pays in full, the edge less.</muted>"
+      - "<muted>Time up or closed: no reward.</muted>"
+    hook: "<num>Hook</num>"
+    rail: "<muted>Rail</muted>"
+    bin-crowns: "<crowns>Crowns</crowns> <sep>»</sep> <value>"
+    bin-materials: "<item>Materials</item> <sep>»</sep> <value>"
+    bin-shards: "<shards>Shards</shards> <sep>»</sep> <value>"
+    left: "<num>« Left</num>"
+    right: "<num>Right »</num>"
+    drop: "<ok>Drop the hook</ok>"
+
+pack:
+  prompt: "OmnessVoidFishing: icons and an animated rod. The game works fine without it."
+  loaded: "<ok>Pack loaded.</ok> You now see our icons and rod."
+  vanilla: "The pack was not loaded. <muted>Everything works with the vanilla look.</muted>"
+  no-url: "<err>Pack delivery is not set up:</err> set <num>resource-pack.url</num> in config.yml, then <num>/vf admin reload</num>."
+  bad-url: "<err>Pack delivery is not set up:</err> <num>resource-pack.url</num> must start with https://."
+  no-sha1: "<err>Pack delivery is not set up:</err> <num>resource-pack.sha1</num> must be 40 hex characters."
+
+help:
+  player:
+    - "<gain>Void Fishing</gain>"
+    - "<num>/vf</num> <sep>»</sep> <muted>menu and starter rod</muted>"
+    - "<num>/vf lang hr|en</num> <sep>»</sep> <muted>language</muted>"
+  admin:
+    - "<gain>Void Fishing</gain> <sep>|</sep> <text>administration</text>"
+    - "<num>/vf admin island create</num> [id] [radius] <sep>»</sep> <muted>an island around you</muted>"
+    - "<num>/vf admin dock set</num> [id] [radius] <sep>»</sep> <muted>dock and area where you stand</muted>"
+    - "<num>/vf admin dock public</num> [id] true|false <sep>»</sep> <muted>who may fish</muted>"
+    - "<num>/vf admin area pos1|pos2|set</num> <sep>»</sep> <muted>manual area</muted>"
+    - "<num>/vf admin island info|list|owner|addmember|removemember|delete</num>"
+    - "<num>/vf admin visuals vanilla|full</num> <sep>»</sep> <muted>look</muted>"
+    - "<num>/vf admin give|enchant|catch</num> <sep>»</sep> <muted>testing</muted>"
+    - "<num>/vf admin backup</num><sep>,</sep> <num>migrate sqlite</num><sep>,</sep> <num>reload</num>"
+
+admin:
+  usage: "<muted>Usage</muted> <sep>»</sep> <num><usage></num>"
+  failed: "<err>Failed:</err> <reason>"
+  reloaded: "<ok>Configuration loaded.</ok>"
+  reload-failed: "<err>The old configuration stays active.</err> <reason>"
+  no-island: "<err>There is no island</err> <num><island></num>."
+  not-online: "<err>This player is not online:</err> <player>"
+  island-exists: "<err>This island already exists:</err> <num><island></num>"
+  island-created: "Island <num><island></num> saved <sep>|</sep> <muted>region</muted> <num><region></num>"
+  next-dock: "Stand at the edge of the dock, face the void and enter <num><usage></num>"
+  island-count: "Islands <sep>|</sep> <count>"
+  island-line: "<num><island></num> <sep>|</sep> <muted>owner</muted> <owner> <sep>|</sep> <muted>members</muted> <count>"
+  island-info: "<num><island></num> <sep>|</sep> <muted>owner</muted> <owner> <sep>|</sep> <muted>members</muted> <members> <sep>|</sep> <muted>world</muted> <world> <sep>|</sep> <muted>island</muted> <num><region></num> <sep>|</sep> <muted>dock</muted> <num><dock></num> <sep>|</sep> <muted>fishing</muted> <num><area></num> <sep>|</sep> <muted>winch</muted> <level>"
+  island-delete-confirm: "<err>This permanently deletes island</err> <num><island></num><text>, its tier</text> <level> <text>winch and the treasury of</text> <amount><text>. To confirm, add</text> <num>confirm</num>."
+  island-deleted: "Island <num><island></num> deleted."
+  not-a-member: "<err>Not a member of the island:</err> <player> <sep>|</sep> <num><island></num>"
+  owner-stays: "<err>The owner cannot be removed:</err> <player> <sep>|</sep> <num><island></num>"
+  members-saved: "Saved <num><island></num> <sep>|</sep> <muted>owner</muted> <owner> <sep>|</sep> <muted>members</muted> <members>"
+  dock-public: "Everyone may now fish at dock <num><island></num>."
+  dock-private: "Only members may now fish at dock <num><island></num>."
+  wrong-world: "<err>The island is in world</err> <num><world></num>."
+  dock-saved: "Dock <num><island></num> saved <sep>|</sep> <num><dock></num> <sep>|</sep> <muted>fishing</muted> <num><area></num>"
+  dock-hint: "<muted>Get a rod with</muted> <num>/vf</num> <muted>and cast into the void.</muted>"
+  corner: "Corner <num><name></num> <sep>|</sep> <num><place></num>"
+  corners-missing: "<err>First set the dock, pos1 and pos2 in the island's world.</err>"
+  area-shallow: "<err>The area must reach down to height</err> <height><err>, where the hook stops.</err>"
+  area-saved: "Fishing area <num><island></num> <sep>|</sep> <num><area></num>"
+  visuals-vanilla: "Look <num>vanilla</num> <sep>|</sep> <muted>textures and animations off, particles on. Active now.</muted>"
+  visuals-full: "Look <num>full</num> <sep>|</sep> <muted>particles are active now; icons, rod and animations once a player loads the pack.</muted>"
+  migrating: "<muted>Creating a backup and moving the data...</muted>"
+  migrated: "<ok>SQLite is active and verified.</ok> <muted>Players</muted> <players> <sep>|</sep> <muted>islands</muted> <islands> <sep>|</sep> <crowns> <sep>|</sep> <shards> <sep>|</sep> <muted>backup</muted> <path>"
+  migrate-kept: "JSON stays active and unchanged."
+  backup-done: "<ok>Backup saved</ok> <sep>|</sep> <path>"
+  given: "<player> <sep>|</sep> <reward>"
+  enchant-set: "<player> <sep>|</sep> <enchant>"
+  catch-set: "<player> <sep>|</sep> <muted>next catch is</muted> <enchant>"
