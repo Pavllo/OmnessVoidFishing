@@ -221,6 +221,19 @@ class PuzzleTest {
     }
 
     @Test
+    void windMovesTheCraneEvenThoughTheMenuStartsItOnEveryTick() {
+        CranePuzzle p = (CranePuzzle) create(EnchantId.CARGO_WINCH, 1, 1);
+        int first = p.hook;
+        boolean moved = false;
+        for (long now = T0; now < T0 + 10_000; now += 100) {
+            p.start(now);
+            p.tick(now);
+            moved |= p.hook != first;
+        }
+        assertTrue(moved);
+    }
+
+    @Test
     void everyBoardOnlyUsesRealItemsAndSaneAmounts() {
         for (EnchantId type : EnchantId.specials()) {
             Puzzle p = started(create(type, 3, 2));

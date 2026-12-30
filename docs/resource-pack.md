@@ -5,13 +5,12 @@ Igrač koji ga odbije ili ne uspije preuzeti igra dalje s vanilla izgledom.
 
 ## Samostalni paket
 
-1. Izgradi ga: `./gradlew resourcePack`. ZIP nastaje u `build/libs/`.
-2. Postavi ZIP na svoj hosting s izravnom HTTPS poveznicom.
-3. Izračunaj SHA-1: `shasum OmnessVoidFishing-ResourcePack-1.0.0.zip`
-4. U `config.yml` upiši `resource-pack.url` i `resource-pack.sha1`.
-5. Pokreni `/vf admin reload`, zatim `/vf admin visuals full`.
+1. Iz opisa [zadnjeg izdanja](https://github.com/Pavllo/OmnessVoidFishing/releases/latest) kopiraj poveznicu na ZIP i SHA-1 u `config.yml`, pod `resource-pack.url` i `resource-pack.sha1`.
+2. Pokreni `/vf admin reload`, zatim `/vf admin visuals full`.
 
-Ako nešto nedostaje, naredba kaže točno što. Nakon svake izmjene ZIP-a upiši novi SHA-1.
+Ako nešto nedostaje, naredba kaže točno što.
+
+Ako mijenjaš paket, izgradi ga s `./gradlew resourcePack`, postavi ZIP iz `build/libs/` na hosting s izravnom HTTPS poveznicom i upiši novi SHA-1: `shasum OmnessVoidFishing-ResourcePack-1.0.0.zip`.
 
 ## Server već ima svoj paket
 

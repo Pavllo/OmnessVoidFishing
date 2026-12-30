@@ -81,6 +81,9 @@ public final class Fishing implements Listener {
 
     private static final long RECAST_DELAY_MS = 350;
     private static final int BAR_LENGTH = 15;
+    /** Text sizes of the marker above the hook. The bite sign must be readable from the dock, 10 or more blocks away. */
+    private static final float WAIT_SCALE = 2f;
+    private static final float BITE_SCALE = 5f;
 
     private final VoidFishingPlugin plugin;
     private final Map<UUID, Session> sessions = new HashMap<>();
@@ -252,7 +255,7 @@ public final class Fishing implements Listener {
         }
         at.setYaw(0);
         at.setPitch(0);
-        s.anchor = marker(at, plugin.messages().voice(s.player).styled("gain", "◆"), 1.2f, null);
+        s.anchor = marker(at, plugin.messages().voice(s.player).styled("gain", "◆"), WAIT_SCALE, null);
         s.hook.setHookedEntity(s.anchor);
         s.phase = Phase.WAITING;
         s.biteAt = plugin.now() + delayMs;
@@ -277,7 +280,7 @@ public final class Fishing implements Listener {
             d.setSeeThrough(true);
             d.setShadowed(true);
             d.text(text);
-            d.setTransformation(new Transformation(new Vector3f(0, 0.1f, 0), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f()));
+            d.setTransformation(scaled(scale));
             if (onlyFor != null) {
                 d.setVisibleByDefault(false);
                 onlyFor.showEntity(plugin, d);
@@ -285,11 +288,16 @@ public final class Fishing implements Listener {
         });
     }
 
+    private static Transformation scaled(float scale) {
+        return new Transformation(new Vector3f(0, 0.1f, 0), new AxisAngle4f(), new Vector3f(scale), new AxisAngle4f());
+    }
+
     private void bite(Session s) {
         s.phase = Phase.BITE;
         s.biteAt = plugin.now();
         Voice voice = plugin.messages().voice(s.player);
         s.anchor.text(voice.styled("num", "❗"));
+        s.anchor.setTransformation(scaled(BITE_SCALE));
         Location at = s.anchor.getLocation();
         if (s.treasure) {
             plugin.effects().rare(at);
@@ -305,7 +313,7 @@ public final class Fishing implements Listener {
         showBite(s, 0);
     }
 
-    /** The timing strip: green segments are the precise zone, the yellow mark moves through it. */
+    /** The timing strip: full segments are the precise zone. There the mark is a white segment, as a narrower sign would shift the centred strip. */
     private void showBite(Session s, long since) {
         PlayerData data = plugin.players().get(s.player);
         if (data == null) return;
@@ -316,7 +324,7 @@ public final class Fishing implements Listener {
         int cursor = Math.min(BAR_LENGTH - 1, (int) (since / segment));
         for (int i = 0; i < BAR_LENGTH; i++) {
             boolean zone = plugin.loot().isPrecise(data, (long) ((i + 0.5) * segment));
-            strip.append(voice.styled(i == cursor ? "num" : zone ? "ok" : "sep", i == cursor ? "◆" : zone ? "█" : "▬"));
+            strip.append(voice.styled(i == cursor ? "text" : zone ? "ok" : "muted", zone ? "█" : i == cursor ? "◆" : "▬"));
         }
         List<Component> parts = new ArrayList<>();
         parts.add(voice.text(plugin.loot().isPrecise(data, since) ? "bar.bite-now" : "bar.bite", Map.of("strip", strip.build())));
@@ -358,6 +366,7 @@ public final class Fishing implements Listener {
         s.phase = Phase.WAITING;
         s.biteAt = plugin.now() + 1200;
         s.anchor.text(plugin.messages().voice(player).styled("gain", "◆"));
+        s.anchor.setTransformation(scaled(WAIT_SCALE));
         plugin.rods().pose(player, Rods.Pose.SLACK);
         plugin.messages().bar(player, "bar.deeper-ok", Map.of());
         plugin.effects().sound(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1.6f);
@@ -382,7 +391,7 @@ public final class Fishing implements Listener {
             Economy.grant(data, reward);
             data.addStat("treasures");
             plugin.players().save(data);
-            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).gains(reward)));
+            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).rows(reward)));
             plugin.effects().sound(player, Sound.ENTITY_PLAYER_LEVELUP, 1.2f);
             return;
         }
@@ -407,7 +416,7 @@ public final class Fishing implements Listener {
         if (r.combo() > 0) parts.add(voice.text("bar.combo", Map.of("done", r.combo(), "total", 5)));
         player.sendActionBar(voice.join(parts));
         if (r.pouch() > 0) {
-            plugin.messages().chat(player, "msg.pouch", Map.of("enchant", voice.enchant(EnchantId.COMBO_REEL), "reward", voice.gain(voice.crowns(r.pouch()))));
+            plugin.messages().chat(player, "msg.pouch", Map.of("enchant", voice.enchant(EnchantId.COMBO_REEL), "reward", voice.rows(Reward.crowns(r.pouch()))));
         }
         if (r.bonus() + r.secondBonus() > 0) plugin.effects().magnet(at);
         plugin.effects().sound(player, r.precise() ? Sound.BLOCK_NOTE_BLOCK_BELL : Sound.ENTITY_EXPERIENCE_ORB_PICKUP, r.precise() ? 1.0f + r.combo() * 0.15f : 1f);
@@ -431,7 +440,7 @@ public final class Fishing implements Listener {
             Reward reward = Puzzles.treasure(plugin.balance(), level);
             Economy.grant(data, reward);
             plugin.players().save(data);
-            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).gains(reward)));
+            plugin.messages().chat(player, "msg.treasure-found", Map.of("reward", plugin.messages().voice(player).rows(reward)));
             return;
         }
         removeTarget(player.getUniqueId());

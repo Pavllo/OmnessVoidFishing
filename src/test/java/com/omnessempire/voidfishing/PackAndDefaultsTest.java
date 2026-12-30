@@ -27,7 +27,8 @@ class PackAndDefaultsTest {
         assertEquals("hr", s.language());
         assertFalse(s.needsPack(), "no pack may be offered");
         assertEquals("pack.no-url", s.packProblem());
-        assertEquals("&2&lFISHING &8» &r", TestFiles.yaml("theme.yml").getString("prefix"));
+        assertTrue(s.hologram());
+        assertEquals("&lFISHING &7» &r", TestFiles.yaml("theme.yml").getString("prefix"));
     }
 
     @Test

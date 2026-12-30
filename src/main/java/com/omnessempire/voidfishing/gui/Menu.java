@@ -3,12 +3,14 @@ package com.omnessempire.voidfishing.gui;
 import com.omnessempire.voidfishing.VoidFishingPlugin;
 import com.omnessempire.voidfishing.core.PlayerData;
 import com.omnessempire.voidfishing.text.Voice;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -44,7 +46,7 @@ public abstract class Menu implements InventoryHolder {
     protected void closed() {}
 
     public final boolean open() {
-        inventory = plugin.getServer().createInventory(this, rows * 9, title());
+        inventory = plugin.getServer().createInventory(this, rows * 9, voice().styled("head", PlainTextComponentSerializer.plainText().serialize(title())));
         redraw();
         return player.openInventory(inventory) != null;
     }
@@ -97,6 +99,31 @@ public abstract class Menu implements InventoryHolder {
 
     protected final ItemStack icon(Material material, String key, Map<String, ?> args) {
         return icon(material, voice().text("gui." + key + ".name", args), voice().lore("gui." + key + ".lore", args));
+    }
+
+    protected final ItemStack balance() {
+        return icon(Material.SUNFLOWER, "main.balance", Map.of("crowns", data.crowns, "shards", data.shards));
+    }
+
+    /** One row for each part of a price: ticked, or crossed with how much of it the player has. */
+    protected final List<Component> price(long crowns, long shards, Map<String, Integer> items) {
+        List<Component> rows = new ArrayList<>();
+        items.forEach((id, need) -> rows.addAll(price("items." + id, data.count(id), need)));
+        if (crowns > 0) rows.addAll(price("currency.crowns.name", data.crowns, crowns));
+        if (shards > 0) rows.addAll(price("currency.shards.name", data.shards, shards));
+        return rows;
+    }
+
+    private List<Component> price(String what, long have, long need) {
+        Voice voice = voice();
+        return voice.lore(have >= need ? "gui.price.met" : "gui.price.unmet",
+                Map.of("what", voice.raw(what), "have", voice.number(have), "need", voice.number(need)));
+    }
+
+    /** The last line below a price: the action, or that something is still missing. */
+    protected final List<Component> action(String key, long crowns, long shards, Map<String, Integer> items) {
+        boolean enough = data.crowns >= crowns && data.shards >= shards && items.entrySet().stream().allMatch(i -> data.count(i.getKey()) >= i.getValue());
+        return voice().lore(enough ? key : "gui.price.missing", Map.of());
     }
 
     public static ItemStack icon(Material material, Component name, List<Component> lore) {

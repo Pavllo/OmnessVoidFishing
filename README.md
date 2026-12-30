@@ -1,6 +1,6 @@
 # OmnessVoidFishing
 
-Void pecanje za Skyblock server OmnessEmpire: 12 enchanta, 8 GUI izazova, ekonomija, otočno vitlo, hrvatski i engleski te opcionalni resource pack.
+Void pecanje za Skyblock server OmnessEmpire: 12 enchanta, 8 GUI izazova, ekonomija, otočno vitlo, hologram iznad mola, hrvatski i engleski te opcionalni resource pack.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@ Trenutačno stanje i što je provjereno: [STATUS.md](STATUS.md).
 
 ## Instalacija
 
-1. Preuzmi [dist/OmnessVoidFishing-1.0.0.jar](dist/OmnessVoidFishing-1.0.0.jar) ili sam izgradi projekt.
+1. Preuzmi JAR iz [zadnjeg izdanja](https://github.com/Pavllo/OmnessVoidFishing/releases/latest) ili sam izgradi projekt.
 2. Stavi JAR u `plugins/` i pokreni server.
 3. Postavi mol prema uputama ispod.
 
@@ -35,7 +35,7 @@ Sve naredbe i postavke: [docs/admin-guide.md](docs/admin-guide.md).
 
 - Naše ikone, štap i animacije: `/vf admin visuals full`. Prvo podesi isporuku paketa: [docs/resource-pack.md](docs/resource-pack.md).
 - Povratak na zadano: `/vf admin visuals vanilla`.
-- Prefiks i boje: `plugins/OmnessVoidFishing/theme.yml`, zatim `/vf admin reload`. Vrijedi za oba jezika.
+- Prefiks i četiri boje svih izbornika, poruka i holograma: `plugins/OmnessVoidFishing/theme.yml`, zatim `/vf admin reload`. Vrijedi za oba jezika.
 
 ## Build i testovi
 
@@ -46,6 +46,8 @@ Uz instaliran JDK 25:
 ```
 
 JAR i resource pack ZIP nastaju u `build/libs/`. `./gradlew dist` ih nakon testova kopira u `dist/`. Simulacija ekonomije zapisuje se u [docs/economy-simulation.md](docs/economy-simulation.md).
+
+Novo izdanje: povećaj `version` u `build.gradle.kts`, prepravi [docs/release-notes.md](docs/release-notes.md) i pokreni `./gradlew dist`. Kad to stigne na glavnu granu, GitHub sam objavi JAR i resource pack pod [Releases](https://github.com/Pavllo/OmnessVoidFishing/releases).
 
 ## Dokumentacija
 

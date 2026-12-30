@@ -39,8 +39,9 @@ final class CollectionMenu extends Menu {
             int slot = start + 1 + i + (i >= 8 ? 1 : 0);
             String rarity = item.rare() ? "rare" : "common";
             if (data.discovered.contains(item.id())) {
-                set(slot, icon(material(item.icon()), voice.item(item.id()), voice.lore("gui.collection.found",
-                        Map.of("rarity", voice.text("rarity." + rarity), "price", voice.crowns(item.value()), "count", data.count(item.id())))));
+                set(slot, icon(material(item.icon()), voice.styled("head", voice.raw("items." + item.id())), voice.lore("gui.collection.found",
+                        Map.of("category", voice.raw("category." + category), "rarity", voice.text("rarity." + rarity),
+                                "price", voice.crowns(item.value()), "count", data.count(item.id())))));
             } else {
                 set(slot, icon(Material.GRAY_DYE, voice.text("gui.collection.unknown"), voice.lore("gui.collection.hint-" + category,
                         Map.of("rarity", voice.text("rarity." + rarity)))));

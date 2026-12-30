@@ -1,6 +1,5 @@
-ZADATAK: Paper 26.4.1 plugin OmnessVoidFishing: 12 enchanta, ekonomija, GUI, vitlo, hr/en, JSON/SQLite, opcionalni resource pack.
-GOTOVO: Sav kod, tekstovi, resource pack, simulacija, dokumentacija, dist/ s JAR-om i ZIP-om.
-PREOSTALO: Pokretanje na Paper serveru, GUI klikovi i udica uživo, provjera u klijentu (uzica, full način, ikone).
-TESTIRANO: 50 automatiziranih testova prolazi (ekonomija, ulov, slagalice, pohrana, migracija, tekstovi, ZIP). Plugin još nije pokrenut na serveru.
-SLJEDEĆE: Nakon pristanka pokrenuti dist JAR na izoliranom Paperu u run/ i ispraviti greške.
-BLOKADA: Minecraft EULA pristanak; prijava na GitHub za push.
+ZADATAK: Objaviti plugin na GitHub Releases kao izdanje `v1.0.0`, s JAR-om i resource packom iz `dist/`.
+GOTOVO: `.github/workflows/release.yml` sam objavi izdanje kad nova verzija stigne na glavnu granu; tekst je u `docs/release-notes.md`. README i upute za paket vode na zadnje izdanje.
+PROVJERENO: 57 automatiziranih testova, 123 provjere uživo na Paper 26.4.1 build 94. Skripta izdanja isprobana lokalno, bez stvarne objave.
+PREOSTALO: Zvuk i osjećaj igre s pravim igračima. Vlasnikov Skyblock server radi na Paperu 26.3, a plugin traži 26.4.1.
+SLJEDEĆE: Vlasnik spaja PR 1, zatim provjeriti izdanje i poveznicu na resource pack.

@@ -27,12 +27,22 @@ Smjer u kojem gledaš pri `dock set` određuje gdje se pojavljuje ✖ s karte.
 
 ## Datoteke
 
-- `config.yml`: jezik, pohrana, dubina i domet, izgled, resource pack
+- `config.yml`: jezik, pohrana, dubina i domet, izgled, hologram, resource pack
 - `balance.yml`: cijene, težine, šanse, trajanja i vitlo
-- `theme.yml`: prefiks i boje
-- `lang/hr.yml`, `lang/en.yml`: tekstovi
+- `theme.yml`: prefiks i četiri boje cijelog plugina; `accent` mijenja glavnu boju svugdje, pa i u prefiksu
+- `lang/hr.yml`, `lang/en.yml`: tekstovi; u chatu je jedan red obična poruka, a više redova blok s naslovom
+
+Postojeće datoteke imaju prednost pred onima iz novog JAR-a. Za nove tekstove i boje nakon nadogradnje preimenuj `lang/` i `theme.yml`, pa pokreni `/vf admin reload`.
 
 Težina `special` i svi iznosi mijenjaju ekonomiju. Provjeri ih s `./gradlew simulateEconomy` nakon izmjene u `src/main/resources/balance.yml`.
+
+## Hologram
+
+Iznad svakog mola stoji hologram s Krunama, Krhotinama i brojem ulova. Svaki igrač vidi samo svoj, na svom jeziku.
+
+- Pomiče se zajedno s molom: `/vf admin dock set <id>`.
+- `config.yml`: `hologram.enabled` ga gasi, a `hologram.height` je visina iznad mola u blokovima.
+- Tekst je `hologram` u `lang/`. Dostupno: `<player>`, `<crowns>`, `<shards>`, `<catches>`.
 
 ## Backup i povratak
 
