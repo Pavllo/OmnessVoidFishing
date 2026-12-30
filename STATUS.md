@@ -1,6 +1,5 @@
-ZADATAK: Paper 26.4.1 plugin OmnessVoidFishing: 12 enchanta, ekonomija, GUI, vitlo, hr/en, JSON/SQLite, opcionalni resource pack.
-GOTOVO: Sav kod, tekstovi, resource pack, simulacija, dokumentacija, dist/ s JAR-om i ZIP-om.
-PREOSTALO: Pokretanje na Paper serveru, GUI klikovi i udica uživo, provjera u klijentu (uzica, full način, ikone).
-TESTIRANO: 50 automatiziranih testova prolazi (ekonomija, ulov, slagalice, pohrana, migracija, tekstovi, ZIP). Plugin još nije pokrenut na serveru.
-SLJEDEĆE: Nakon pristanka pokrenuti dist JAR na izoliranom Paperu u run/ i ispraviti greške.
-BLOKADA: Minecraft EULA pristanak; prijava na GitHub za push.
+ZADATAK: Rekreirati steampunk spawn OmnessEmpire sa slike blok po blok, postaviti ga na testni Paper 26.4.1 i slikati botom u pravom klijentu.
+GOTOVO: Generator u `tools/spawn` (druga verzija, oko 573.000 blokova): otok, toranj sa satom, 4 portala, 4 doka, 2 cepelina, strojevi, svjetla. Stoji na testnom serveru.
+PREOSTALO: Usporedba sa slikom i popravci (svjetlina, donja strana, sat, kupola), provjera blok po blok, WorldEdit `.schem` i datapack, slike bota.
+PLUGIN: 50 testova prolazi; pokretanje uživo i popravci su na grani `claude/project-thread-cix1dr` (PR čeka vlasnika).
+SLJEDEĆE: Popraviti razlike prema slici, pa ponovno slikati iz istog kuta.
