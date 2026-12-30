@@ -13,7 +13,7 @@ Trenutačno stanje i što je provjereno: [STATUS.md](STATUS.md).
 
 ## Instalacija
 
-1. Preuzmi [dist/OmnessVoidFishing-1.0.0.jar](dist/OmnessVoidFishing-1.0.0.jar) ili sam izgradi projekt.
+1. Preuzmi JAR iz [zadnjeg izdanja](https://github.com/Pavllo/OmnessVoidFishing/releases/latest) ili sam izgradi projekt.
 2. Stavi JAR u `plugins/` i pokreni server.
 3. Postavi mol prema uputama ispod.
 
