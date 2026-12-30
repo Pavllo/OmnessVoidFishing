@@ -99,8 +99,8 @@ public final class VoidFishingPlugin extends JavaPlugin {
         for (String name : List.of("config.yml", "theme.yml", "balance.yml", "lang/hr.yml", "lang/en.yml")) {
             if (!new File(getDataFolder(), name).exists()) saveResource(name, false);
         }
-        reloadConfig();
-        Settings nextSettings = Settings.read(getConfig());
+        // reloadConfig() swallows syntax errors and falls back to defaults, so the file is read strictly first.
+        Settings nextSettings = Settings.read(yaml("config.yml"));
         Balance nextBalance = new Balance(yaml("balance.yml"));
         Theme theme = new Theme(yaml("theme.yml"));
         Map<String, Voice> voices = new HashMap<>();
@@ -110,6 +110,7 @@ public final class VoidFishingPlugin extends JavaPlugin {
             YamlConfiguration bundled = YamlConfiguration.loadConfiguration(new InputStreamReader(getResource(name), StandardCharsets.UTF_8));
             voices.put(code, new Voice(code, yaml(name), bundled, theme, getLogger()));
         }
+        reloadConfig();
         settings = nextSettings;
         balance = nextBalance;
         economy = new Economy(balance);

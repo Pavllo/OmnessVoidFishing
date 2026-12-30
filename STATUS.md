@@ -1,6 +1,5 @@
-ZADATAK: Paper 26.4.1 plugin OmnessVoidFishing: 12 enchanta, ekonomija, GUI, vitlo, hr/en, JSON/SQLite, opcionalni resource pack.
-GOTOVO: Sav kod, tekstovi, resource pack, simulacija, dokumentacija, dist/ s JAR-om i ZIP-om.
-PREOSTALO: Pokretanje na Paper serveru, GUI klikovi i udica uživo, provjera u klijentu (uzica, full način, ikone).
-TESTIRANO: 50 automatiziranih testova prolazi (ekonomija, ulov, slagalice, pohrana, migracija, tekstovi, ZIP). Plugin još nije pokrenut na serveru.
-SLJEDEĆE: Nakon pristanka pokrenuti dist JAR na izoliranom Paperu u run/ i ispraviti greške.
-BLOKADA: Minecraft EULA pristanak; prijava na GitHub za push.
+ZADATAK: Doraditi plugin i testirati ga na pravom Paper 26.4.1 serveru, bez Minecrafta na vlasnikovom računalu.
+GOTOVO: Prvo pokretanje na serveru. Popravljeno: vjetar na Teretnoj dizalici nije puhao; reload s neispravnim config.yml vraćao je zadane postavke. Dodan `tools/livetest`.
+TESTIRANO: 51 automatizirani test i 107 provjera uživo na Paper 26.4.1 build 94: pecanje, 12 enchanta u izborniku, svih 8 izazova, prodaja, vitlo, dva igrača, ponuda paketa, SQLite.
+PREOSTALO: Izgled u pravom klijentu (uzica, ikone, resource pack, animacije). Klijent u testu nema grafiku.
+SLJEDEĆE: Vlasnik spaja PR i pregledava izgled na serveru s igračem.

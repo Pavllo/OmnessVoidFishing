@@ -18,6 +18,7 @@ Ne spremaj tokene, ključeve, osobne putanje ni razgovore.
 
 - Build, testovi i simulacija: `./gradlew clean build simulateEconomy` (treba JDK 25)
 - Osvježi isporuku nakon testova: `./gradlew dist`
+- Test uživo: `tools/livetest/run.sh` (nakon builda; treba `run/paper.jar` i prihvaćen `run/eula.txt`). Mrežni klijent igra na pravom Paperu.
 - Resource pack izvori: `python3 tools/make_pack_assets.py`
 
 ## Gdje je što

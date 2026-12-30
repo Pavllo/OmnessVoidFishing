@@ -37,8 +37,9 @@ public final class CranePuzzle extends Puzzle {
 
     @Override
     public void start(long now) {
+        // The menu calls this every tick; only the first call may set the wind, or it would never blow.
+        if (startedAt < 0) nextDrift = now + driftMs;
         super.start(now);
-        nextDrift = now + driftMs;
     }
 
     @Override

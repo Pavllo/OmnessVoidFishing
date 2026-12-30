@@ -1,0 +1,5 @@
+name: VoidFishingLiveTest
+version: '1'
+main: livetest.LiveTest
+api-version: '26.4.1'
+depend: [OmnessVoidFishing]
